@@ -3,9 +3,9 @@
 #menu {
   pointer-events: auto;
   display: grid;
-  grid-template-columns: minmax(380px,34vw) minmax(0,1fr);
-  grid-template-rows: auto 1fr auto;
-  padding: 3.2vh 4vw 4vh;
+  grid-template-columns: minmax(360px,36vw) minmax(0,1fr);
+  grid-template-rows: auto minmax(0,1fr) auto;
+  padding: clamp(14px,2.6vh,30px) 4vw clamp(16px,3vh,34px);
   background: radial-gradient(ellipse 26% 52% at 75% 50%,#0a0c0cb8,#0a0c0c66 55%,#04060600),linear-gradient(90deg,#040606e6,#040606a8 30%,#04060633 52%,#04060680),linear-gradient(0deg,#040606c7,#04060600 32%);
 }
 
@@ -69,14 +69,22 @@
   grid-row: 2 / 4;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-top: clamp(10px,1.8vh,20px);
   max-width: 520px;
+}
+
+.mleft::-webkit-scrollbar {
+  display: none;
 }
 
 #menu h1 {
   margin: 0;
-  font-size: clamp(54px,6.6vw,104px);
-  line-height: .9;
+  font-size: clamp(32px,min(4.6vw,6.4vh),76px);
+  line-height: 1.02;
   letter-spacing: .04em;
   font-weight: 700;
   font-stretch: 75%;
@@ -84,24 +92,25 @@
 
 #menu h1 span {
   display: block;
-  font-size: .19em;
-  letter-spacing: .5em;
+  font-size: clamp(10px,.22em,14px);
+  letter-spacing: .32em;
+  line-height: 1.35;
   color: var(--amber);
-  margin-bottom: 1.1em;
+  margin-bottom: .75em;
   font-weight: 400;
 }
 
 #menu p.tag {
-  margin: 18px 0 26px;
-  max-width: 30em;
-  font-size: 14px;
-  line-height: 1.75;
+  margin: clamp(8px,1.5vh,16px) 0 clamp(12px,2vh,22px);
+  max-width: 32em;
+  font-size: clamp(12px,1.65vh,14px);
+  line-height: 1.58;
   color: #b9beb2;
   font-family: Segoe UI,Microsoft YaHei UI,sans-serif;
 }
 
 .msec {
-  margin-bottom: 18px;
+  margin-bottom: clamp(10px,1.8vh,18px);
 }
 
 .msec h3 {

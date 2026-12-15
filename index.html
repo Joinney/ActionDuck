@@ -2,151 +2,300 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>ActionDuck — Tối Nay Ăn Gà | Game Battle Royale 3D trên web</title>
-  <meta name="description" content="Chơi miễn phí «Tối Nay Ăn Gà» (ActionDuck) ngay trên trình duyệt: battle royale 3D với 30–100 người nhảy dù — chọn điểm rơi, lục súng đạn và giáp, 14 loại phụ kiện súng, 4 loại xe điều khiển được, bom khói và lựu đạn, air drop, sống sót đến cuối trong vòng an toàn không ngừng thu hẹp; hỗ trợ chuột bàn phím, gamepad và điện thoại.">
-  <meta name="keywords" content="ActionDuck,Tối Nay Ăn Gà,game ăn gà,battle royale,ăn gà web,nhảy dù,3D bắn súng,sinh tồn,web game">
-  <meta name="application-name" content="ActionDuck">
-  <meta name="theme-color" content="#050607">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ActionDuck — Tối Nay Ăn Vịt Quay | Game Battle Royale 3D Trên Trình Duyệt</title>
+  <meta name="description" content="ActionDuck (Tối Nay Ăn Vịt Quay) — Game Battle Royale 3D hành động chạy trực tiếp trên trình duyệt: 30–100 người nhảy dù, 2 bản đồ đảo lớn, 14 loại phụ kiện súng, 4 loại xe, thời tiết động, hỗ trợ chuột bàn phím, gamepad và mobile.">
+  <meta name="theme-color" content="#080b0f">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48x48.png">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="vi_VN">
-  <meta property="og:title" content="ActionDuck — Tối Nay Ăn Gà | Game Battle Royale 3D trên web">
-  <meta property="og:description" content="Battle royale 3D trên trình duyệt với 30–100 người nhảy dù, 2 bản đồ đảo lớn, nhiều hiệu ứng thời tiết, hỗ trợ chuột bàn phím, gamepad và cảm ứng.">
-  <style>html,body{margin:0;height:100%;background:#050607;overflow:hidden}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>html,body{margin:0;background:#080b0f;color:#f1f4f8}</style>
+  <link rel="stylesheet" href="/src/landing/landing.css">
 </head>
 <body>
-<canvas id="view"></canvas>
+  <!-- Sticky Navigation Header -->
+  <header id="ad-header" class="ad-header">
+    <div class="ad-container ad-header-inner">
+      <a href="#ad-hero" class="ad-brand" aria-label="ActionDuck Trang chủ">
+        <img src="./assets/logo-actionduck.png" alt="ActionDuck Logo" class="ad-brand-logo" width="44" height="44">
+        <span class="ad-brand-text">
+          <strong>ACTION DUCK</strong>
+          <small>3D BATTLE ROYALE · WEB</small>
+        </span>
+      </a>
 
-<div id="hud" class="layer hidden">
-  <canvas id="compass" width="920" height="80"></canvas>
-  <div id="topright" class="sh"><div><b id="alive">30</b>Còn sống</div><div><b id="kills">0</b>Hạ gục</div></div>
-  <div id="feed"></div>
-  <div id="mapwrap"><div id="zoneinfo"><span id="zonetxt">Bão chờ</span><b id="zonetime">0:00</b></div><div id="zonebar"><i></i></div><canvas id="minimap" width="472" height="472"></canvas></div>
-  <div id="vitals">
-    <div id="hp"><i></i><u></u></div><div id="boost"><i></i></div>
-    <div id="gear"><span id="g-helm" class="off">Mũ <b>—</b></span><span id="g-vest" class="off">Giáp <b>—</b></span><span id="g-pack" class="off">Ba lô <b>—</b></span><span id="g-load">Tải <b>0/60</b></span><span id="g-pose">Tư thế <b>Đứng</b></span></div>
-  </div>
-  <div id="cast" class="hidden sh"><span></span><div><i></i></div></div>
-  <div id="weapons">
-    <div id="meds"><div><span>3 Băng gạc</span><b id="m-band">0</b></div><div><span>4 Hộp cứu thương</span><b id="m-kit">0</b></div><div><span>5 Nước tăng lực</span><b id="m-drink">0</b></div></div>
-    <div id="meds2"><div><span>6 Thuốc giảm đau</span><b id="m-pain">0</b></div><div><span>7 Adrenaline</span><b id="m-adr">0</b></div><div><span>G Lựu đạn</span><b id="m-frag">0</b></div><div><span>T Bom khói</span><b id="m-smoke">0</b></div><div><span>B Chai cháy</span><b id="m-molo">0</b></div><div><span>V Bom sáng</span><b id="m-flash">0</b></div></div>
-    <div class="slot" id="slot0"><k>1</k><n>Trống</n><a></a></div>
-    <div class="slot" id="slot1"><k>2</k><n>Trống</n><a></a></div>
-    <div class="slotm off" id="slotm"><k>X</k><span>Cận chiến</span><n>Không</n></div>
-  </div>
-  <div id="xhair"><i></i><i></i><i></i><i></i><b></b></div>
-  <div id="hitm"></div>
-  <div id="killb"></div>
-  <div id="pick"></div>
-  <div id="ammohint"></div>
-  <div id="dmg"><i></i><i></i><i></i></div>
-  <div id="vhud" class="hidden sh"><b id="vname"></b><span class="spd" id="vspd">0</span><small>km/h</small><div id="vhp"><i></i></div></div>
-  <div id="prompt" class="hidden sh"><k>F</k><span></span></div>
-  <div id="msg" class="sh"></div>
-  <div id="drop" class="hidden sh"><b><span id="alt">0</span><small>m</small></b><span id="droptxt"></span></div>
-  <div id="fps"></div>
-  <pre id="netdbg" class="hidden"></pre>
-</div>
-<div id="scope" class="layer hidden"><i></i></div>
-<div id="dot"></div>
-<div id="inv" class="hidden sh"><h3>Phụ kiện<small>Chạm phụ kiện đã gắn để gỡ · Tab đóng</small><button id="invx" title="Đóng">✕</button></h3><div id="invbody"></div></div>
-<div id="bigmap" class="layer hidden"><canvas id="mapc" width="1024" height="1024"></canvas></div>
+      <nav class="ad-nav" aria-label="Điều hướng chính">
+        <a href="#ad-arenas">Chiến trường</a>
+        <a href="#ad-highlights">Lối chơi</a>
+        <a href="#ad-deploy">Triển khai</a>
+      </nav>
 
-<div id="pause" class="layer hidden"><h2>Đã tạm dừng</h2><p>Chạm màn hình để tiếp tục chiến đấu · Nhấn ≡ trên gamepad để tiếp tục</p></div>
-<div id="rotate"><b>⟳</b>Xoay ngang điện thoại<small>Màn ngang mới nhìn rõ chiến trường và hiện đủ các nút</small></div>
-<div id="specbar" class="hidden"><div id="spectxt"></div><div class="sb"><button id="specprev">◀ Trước</button><button id="specnext">Kế tiếp ▶</button><button id="specback">Về kết quả</button></div><p>Space / ← → đổi · Enter về kết quả</p></div>
-<div id="end" class="layer hidden">
-  <h2 id="endtitle"></h2><p id="endsub"></p>
-  <div id="stats"><div><b id="s-rank">#1</b>Hạng</div><div><b id="s-kills">0</b>Hạ gục</div><div><b id="s-dmg">0</b>Gây sát thương</div><div><b id="s-time">0:00</b>Thời gian sống</div>
-    <div><b id="s-head">0</b>Hạ headshot</div><div><b id="s-long">—</b>Hạ xa nhất</div><div><b id="s-acc">—</b>Tỷ lệ trúng</div><div><b id="s-dist">0</b>Quãng đường di chuyển</div></div>
-  <canvas id="route" width="420" height="420"></canvas>
-  <p id="s-extra"></p>
-  <div class="endbtns"><button id="spec">Theo dõi</button><button id="again">Chơi lại</button></div>
-</div>
-
-<div id="menu" class="layer">
-  <header class="mtop">
-    <div class="brand"><b>Tối Nay Ăn Gà</b><span>ACTIONDUCK</span></div>
-    <nav class="mnav"><button data-open="help"><kbd>H</kbd>Trợ giúp</button><button data-open="settings"><kbd>O</kbd>Cài đặt</button></nav>
-  </header>
-  <section class="mleft">
-    <h1><span id="eyebrow">BATTLE ROYALE · 30 người sinh tồn</span>Tối Nay Ăn Gà</h1>
-    <p class="tag" id="tagline">Ba mươi lính dù đáp xuống một hòn đảo bị bão phóng xạ bao vây. Lục súng đạn và giáp, chiếm chỗ ẩn nấp, sống sót đến cuối trong vòng an toàn không ngừng thu hẹp. Chỉ một người duy nhất được rời đi.</p>
-    <div class="msec"><h3>Chế độ</h3>
-      <div class="modes" data-group="mapsize">
-        <button class="mode" data-v="normal"><b>Cổ điển</b><small>Đảo chuẩn 1.6 km · Nhịp nhanh</small></button>
-        <button class="mode" data-v="large"><b>Viễn chinh</b><small>Đảo lớn 2.4 km · Nhiều thị trấn &amp; xe hơn</small></button>
+      <div class="ad-header-actions">
+        <a href="./play.html" class="ad-btn ad-btn-primary ad-btn-sm">
+          <span>Chơi ngay</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button type="button" id="ad-menu-btn" class="ad-menu-btn" aria-label="Mở menu" aria-expanded="false" aria-controls="ad-mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
-    <div class="msec"><h3>Số người</h3><div class="chips" data-group="players">
-      <button class="chip" data-v="30">30</button><button class="chip" data-v="50">50</button><button class="chip" data-v="70">70</button><button class="chip" data-v="100">100</button></div></div>
-    <div class="msec"><h3>Thời tiết</h3><div class="chips" data-group="weather">
-      <button class="chip" data-v="random">Ngẫu nhiên</button><button class="chip" data-v="clear">Trời quang</button><button class="chip" data-v="dawn">Bình minh</button><button class="chip" data-v="dusk">Hoàng hôn</button><button class="chip" data-v="overcast">Nhiều mây</button><button class="chip" data-v="fog">Sương mù dày</button><button class="chip" data-v="rain">Mưa nhỏ</button></div>
-      <div class="mhint" id="mhint"></div></div>
-    <p id="wxnow"></p>
-    <input type="hidden" id="mapsize"><input type="hidden" id="players"><input type="hidden" id="weather">
-  </section>
-  <section class="mright">
-    <canvas id="cprev" title="Kéo để xoay"></canvas>
-    <div class="cinfo"><small>Chọn nhân vật</small><b id="cname">—</b><em id="cdesc"></em><i>Kéo nhân vật để xoay</i></div>
-    <div class="cardrow"><button class="carr prev" id="cardprev" aria-label="Nhóm nhân vật trước" title="Trước"></button><div id="cards"></div><button class="carr next" id="cardnext" aria-label="Nhóm nhân vật sau" title="Sau"></button></div>
-  </section>
-  <footer class="mbot">
-    <div id="loadwrap"><div id="loadtxt">Khởi tạo renderer</div><div id="loadbar"><i></i></div></div>
-    <div id="padhint" data-on="0">🎮 Hỗ trợ gamepad · Nhấn phím bất kỳ trên gamepad để kết nối</div>
-    <button id="play" disabled><i></i><span>Đang tạo thế giới</span></button>
+
+    <div id="ad-mobile-drawer" class="ad-mobile-drawer" hidden>
+      <a href="#ad-arenas">Chiến trường</a>
+      <a href="#ad-highlights">Lối chơi</a>
+      <a href="#ad-deploy">Triển khai</a>
+      <a href="./play.html" class="ad-btn ad-btn-primary">Chơi ngay →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Viewport Tactical Hero -->
+    <section id="ad-hero" class="ad-hero">
+      <div class="ad-hero-media" aria-hidden="true">
+        <img src="./assets/landing/hero-bg.jpg" alt="" class="ad-hero-bg" id="ad-hero-bg" fetchpriority="high">
+        <div class="ad-hero-scrim"></div>
+        <div class="ad-hero-grid-overlay"></div>
+      </div>
+
+      <div class="ad-container ad-hero-content">
+        <div class="ad-hero-left">
+          <div class="ad-hero-badge">
+            <span class="ad-pulse-dot" aria-hidden="true"></span>
+            <span>WEBGL2 3D · 30–100 NGƯỜI SINH TỒN · KHÔNG CẦN CÀI ĐẶT</span>
+          </div>
+
+          <h1 class="ad-hero-title">
+            <span class="ad-title-main">ACTION DUCK</span>
+            <span class="ad-title-sub">Nhảy dù sinh tồn — Tối nay ăn vịt quay!</span>
+          </h1>
+
+          <p class="ad-hero-desc">
+            Bước vào chiến trường Battle Royale 3D tốc độ cao ngay trên trình duyệt. Chọn điểm đáp từ máy bay vận tải, lục súng và 14 loại phụ kiện, lái xe vượt bão phóng xạ và trở thành người sống sót cuối cùng.
+          </p>
+
+          <div class="ad-hero-ctas">
+            <a href="./play.html" class="ad-btn ad-btn-primary ad-btn-lg">
+              <span>Nhảy dù ngay</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="ad-btn ad-btn-glass ad-btn-lg" data-open-deploy>
+              <span>Tùy chỉnh cấu hình</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ad-hero-right">
+          <div class="ad-emblem-card">
+            <img src="./assets/logo-actionduck.png" alt="Biểu tượng chiến đấu ActionDuck" class="ad-emblem-img" width="120" height="120">
+            <div class="ad-emblem-meta">
+              <span class="ad-emblem-tag">TACTICAL ENGINE</span>
+              <strong>Đồ họa 4K Shadows · MSAA 4x</strong>
+              <p>Hỗ trợ Chuột &amp; Bàn phím, Tay cầm Xbox/PS và Cảm ứng Mobile.</p>
+            </div>
+          </div>
+
+          <div class="ad-telemetry-dock" aria-label="Thông số chiến trường và âm thanh">
+            <div class="ad-tele-item">
+              <span>BẢN ĐỒ</span>
+              <strong>2 ĐẢO LỚN</strong>
+            </div>
+            <div class="ad-tele-sep" aria-hidden="true"></div>
+            <div class="ad-tele-item">
+              <span>PHỤ KIỆN</span>
+              <strong>14 LOẠI</strong>
+            </div>
+            <div class="ad-tele-sep" aria-hidden="true"></div>
+            <button type="button" id="ad-bgm-toggle" class="ad-bgm-btn" aria-pressed="false" title="Bật / Tắt nhạc nền">
+              <span class="ad-bgm-icon" aria-hidden="true">🔇</span>
+              <span id="ad-bgm-label">Bật nhạc</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arenas & Tactical Showcase Section -->
+    <section id="ad-arenas" class="ad-section ad-arenas">
+      <div class="ad-container">
+        <div class="ad-section-head ad-reveal">
+          <div>
+            <span class="ad-eyebrow-pill">CHIẾN TRƯỜNG &amp; TRANG BỊ</span>
+            <h2>Bốn trụ cột của trận chiến sinh tồn</h2>
+          </div>
+          <p class="ad-section-lead">
+            Mỗi ván đấu là một kịch bản mới: hai hòn đảo địa hình khác biệt, hệ thống thời tiết động từ nắng gắt đến sương mù, kho vũ khí tùy biến sâu và dàn nhân vật 3D cá tính.
+          </p>
+        </div>
+
+        <div class="ad-cards-grid">
+          <article class="ad-card ad-reveal">
+            <div class="ad-card-media">
+              <img src="./assets/landing/preview-classic.png" alt="Bản đồ Đảo Cổ điển 1.6 km" loading="lazy">
+            </div>
+            <div class="ad-card-meta">
+              <span class="ad-tag ad-tag-amber">1.6 KM</span>
+              <span class="ad-meta-label">NHỊP NHANH · CẬN CHIẾN</span>
+            </div>
+            <h3>Đảo Cổ Điển</h3>
+            <p>Hòn đảo tiêu chuẩn với khu dân cư dày đặc, tháp nước và đồi thông. Nhịp giao tranh dồn dập ngay từ những giây đầu tiếp đất.</p>
+          </article>
+
+          <article class="ad-card ad-reveal">
+            <div class="ad-card-media">
+              <img src="./assets/landing/card-expedition.jpg" alt="Bản đồ Đảo Viễn chinh 2.4 km" loading="lazy">
+            </div>
+            <div class="ad-card-meta">
+              <span class="ad-tag ad-tag-crimson">2.4 KM</span>
+              <span class="ad-meta-label">XE CƠ GIỚI · AIR DROP</span>
+            </div>
+            <h3>Đảo Viễn Chinh</h3>
+            <p>Chiến trường mở rộng 2.4 km với nhiều thị trấn ven biển, 4 loại xe điều khiển được và thùng tiếp tế thả dù tranh chấp kịch tính.</p>
+          </article>
+
+          <article class="ad-card ad-reveal">
+            <div class="ad-card-media">
+              <img src="./assets/landing/card-arsenal.jpg" alt="Kho vũ khí và 14 phụ kiện súng" loading="lazy">
+            </div>
+            <div class="ad-card-meta">
+              <span class="ad-tag ad-tag-steel">ARSENAL</span>
+              <span class="ad-meta-label">14 PHỤ KIỆN · LỰU ĐẠN</span>
+            </div>
+            <h3>Kho Vũ Khí Chiến Thuật</h3>
+            <p>Tùy biến súng trường, bắn tỉa với ống ngắm Red-Dot, Holo, 2x–8x, giảm thanh, tay cầm; kết hợp bom khói, lựu đạn, chai cháy và giáp cấp 3.</p>
+          </article>
+
+          <article class="ad-card ad-reveal">
+            <div class="ad-card-media">
+              <img src="./assets/landing/preview-chars.png" alt="Hệ thống nhân vật 3D tùy biến" loading="lazy">
+            </div>
+            <div class="ad-card-meta">
+              <span class="ad-tag ad-tag-emerald">3D GLB</span>
+              <span class="ad-meta-label">TÙY BIẾN NHÂN VẬT</span>
+            </div>
+            <h3>Dàn Nhân Vật 3D Độc Bản</h3>
+            <p>Xoay xem trước nhân vật 3D trực tiếp tại sảnh chờ, hỗ trợ gắn mô hình nhân vật tùy chỉnh như Tèo Comeback cùng mũ, giáp và balo theo trận.</p>
+          </article>
+        </div>
+
+        <!-- Core Gameplay Highlights Row -->
+        <div id="ad-highlights" class="ad-highlights">
+          <article class="ad-highlight-card ad-reveal">
+            <div class="ad-icon-tile ad-icon-amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+            </div>
+            <div>
+              <h3>Cơ chế bắn súng chuẩn FPS/TPS</h3>
+              <p>Hỗ trợ ngắm bắn qua ống ngắm, nghiêng người Q/E nấp sau vật cản, nằm bò giảm giật và đường đạn vật lý chân thực.</p>
+            </div>
+          </article>
+
+          <article class="ad-highlight-card ad-reveal">
+            <div class="ad-icon-tile ad-icon-crimson" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <h3>Đồ họa 3D tối ưu cho trình duyệt</h3>
+              <p>4 mức đồ họa từ Thấp đến Siêu cao với đổ bóng 4K, khử răng cưa MSAA 4x, Ambient Occlusion, tia nắng và 6 hiệu ứng thời tiết.</p>
+            </div>
+          </article>
+
+          <article class="ad-highlight-card ad-reveal">
+            <div class="ad-icon-tile ad-icon-emerald" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/></svg>
+            </div>
+            <div>
+              <h3>Chơi mọi thiết bị, vào trận tức thì</h3>
+              <p>Tự động thích ứng chuột bàn phím, tay cầm Xbox/PlayStation và cảm ứng màn ngang trên điện thoại — không cần tải bộ cài.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tactical Deployment Banner (mirrors ottervplay server CTA banner) -->
+    <section id="ad-deploy" class="ad-deploy-section">
+      <div class="ad-container">
+        <div class="ad-deploy-banner ad-reveal">
+          <div class="ad-deploy-info">
+            <span class="ad-deploy-eyebrow">TRIỂN KHAI TỨC THÌ · CHƠI MIỄN PHÍ</span>
+            <h2>Sẵn sàng nhảy dù và sống sót đến cuối cùng?</h2>
+            <div class="ad-status-pills">
+              <span class="ad-status-pill"><i class="ad-dot ad-dot-green"></i>WebGL2 Engine · Sẵn sàng</span>
+              <span class="ad-status-pill"><i class="ad-dot ad-dot-amber"></i>30–100 Người · 2 Bản đồ</span>
+              <span class="ad-status-pill"><i class="ad-dot ad-dot-sky"></i>PC · Gamepad · Mobile</span>
+            </div>
+          </div>
+
+          <div class="ad-deploy-actions">
+            <a href="./play.html" class="ad-btn ad-btn-primary ad-btn-lg">
+              <span>Vào chiến trường</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="ad-btn ad-btn-glass ad-btn-lg" data-open-deploy>
+              <span>Chọn đồ họa</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Tactical Footer -->
+  <footer class="ad-footer">
+    <div class="ad-container ad-footer-inner">
+      <div class="ad-footer-brand">
+        <img src="./assets/logo-actionduck.png" alt="" class="ad-footer-logo" width="28" height="28">
+        <strong>ACTION DUCK</strong>
+        <span>Battle Royale 3D trên trình duyệt · Nhảy dù, sinh tồn &amp; ăn vịt quay.</span>
+      </div>
+      <div class="ad-footer-actions">
+        <button type="button" id="ad-copy-link" class="ad-btn-outline">Sao chép liên kết</button>
+        <a href="./play.html" class="ad-btn-outline ad-btn-outline-amber">Mở game →</a>
+      </div>
+    </div>
   </footer>
 
-  <div id="m-help" class="modal hidden"><div class="panel help">
-    <header><h2>Hướng dẫn</h2>
-      <nav class="htabs" role="tablist"><button data-tab="kb" role="tab">Chuột &amp; bàn phím</button><button data-tab="pad" role="tab">Gamepad<i id="padstate"></i></button><button data-tab="touch" role="tab">Cảm ứng</button></nav>
-      <button class="x" data-close>Đóng · Esc</button></header>
-    <section class="htab" data-tab="kb">
-      <div id="help-kb"></div>
-      <ul class="tips">
-        <li>Máy bay vận tải bay qua đảo theo đường bay, nhấn F để nhảy dù; khi đủ gần mặt đất thì nhấn F lần nữa để mở dù.</li>
-        <li>Vòng an toàn thu hẹp theo từng giai đoạn, ở ngoài vòng sẽ mất máu liên tục; chấm đỏ nhấp nháy trên bản đồ nhỏ là tiếng súng gần đó.</li>
-        <li>Ngồi, nằm giúp giảm giật; giữ Q / E để nghiêng người, có thể bắn sau vật che chỉ để lộ nửa người.</li>
-      </ul>
-    </section>
-    <section class="htab" data-tab="pad">
-      <div id="help-pad"></div>
-      <ul class="tips">
-        <li>Bố cục Xbox; gamepad PS tương ứng A=✕ B=○ X=□ Y=△, LB / RB = L1 / R1, LT / RT = L2 / R2. Switch Pro và các gamepad tiêu chuẩn khác dùng được tương tự.</li>
-        <li>Cắm gamepad rồi nhấn phím bất kỳ trên gamepad để kết nối (yêu cầu của trình duyệt). Nếu máy cài driver tay ảo như DS4Windows, Steam sẽ xuất hiện thêm «gamepad ma», game chỉ nhận cái bạn đang nhấn.</li>
-        <li>Sau khi kết nối gamepad, gợi ý phím trong game đổi sang phím gamepad; chạm vào chuột hoặc bàn phím là đổi lại. Sắp ba lô cần chuột.</li>
-      </ul>
-    </section>
-    <section class="htab" data-tab="touch">
-      <div id="help-touch"></div>
-      <ul class="tips">
-        <li>Chơi trên điện thoại, máy tính bảng ở màn ngang. Khi vào game sẽ tự động toàn màn hình và khóa xoay ngang (Chrome Android hỗ trợ; Safari trên iPhone không được).</li>
-        <li>Lần đầu mở trên điện thoại, máy tính bảng mặc định đồ họa thấp; nếu mượt thì tăng trong Cài đặt, máy nóng hoặc giật thì hạ về thấp.</li>
-        <li>Cảm ứng dùng đồng thời với gamepad, bàn phím được: máy tính bảng cắm gamepad hoặc bàn phím Bluetooth vẫn chơi bình thường.</li>
-      </ul>
-    </section>
-  </div></div>
+  <!-- Quick Deploy / Graphics Config Modal (Native <dialog> with light-dismiss) -->
+  <dialog id="ad-deploy-modal" class="ad-modal" closedby="any" aria-labelledby="ad-modal-title">
+    <div class="ad-modal-card">
+      <header class="ad-modal-head">
+        <div>
+          <span class="ad-modal-eyebrow">CHUẨN BỊ TRIỂN KHAI</span>
+          <h2 id="ad-modal-title">Cấu hình nhanh trước khi nhảy dù</h2>
+        </div>
+        <button type="button" class="ad-modal-close" id="ad-modal-close" aria-label="Đóng cửa sổ">✕</button>
+      </header>
 
-  <div id="m-settings" class="modal hidden"><div class="panel">
-    <header><h2>Cài đặt</h2><button class="x" data-close>Đóng · Esc</button></header>
-    <div class="sets">
-      <label for="quality">Đồ họa</label><select id="quality"><option value="low">Thấp</option><option value="medium">Trung bình</option><option value="high">Cao</option><option value="ultra">Siêu cao</option></select><output></output>
-      <small>Đổi đồ họa sẽ tạo lại thế giới, mất khoảng 30 giây.</small>
-      <label for="volume">Âm lượng</label><input id="volume" type="range" min="0" max="1" step="0.05" value="0.8"><output id="o-vol"></output>
-      <label for="sens">Độ nhạy chuột</label><input id="sens" type="range" min="0.3" max="2.5" step="0.05" value="1"><output id="o-sens"></output>
-      <label for="touchsens">Độ nhạy cảm ứng</label><input id="touchsens" type="range" min="0.3" max="2.5" step="0.05" value="1"><output id="o-touchsens"></output>
-      <label for="padsens">Độ nhạy gamepad</label><input id="padsens" type="range" min="0.4" max="2.5" step="0.05" value="1"><output id="o-padsens"></output>
+      <div class="ad-modal-body">
+        <div class="ad-field">
+          <label for="ad-quality-select">Mức đồ họa 3D</label>
+          <div class="ad-seg-grid" role="radiogroup" aria-label="Chọn mức đồ họa">
+            <button type="button" class="ad-seg" data-quality="low"><strong>Thấp</strong><small>Mobile / nhẹ</small></button>
+            <button type="button" class="ad-seg" data-quality="medium"><strong>Trung bình</strong><small>MSAA 2x · 2K</small></button>
+            <button type="button" class="ad-seg is-active" data-quality="high"><strong>Cao</strong><small>MSAA 4x · 4K</small></button>
+            <button type="button" class="ad-seg" data-quality="ultra"><strong>Siêu cao</strong><small>2x DPR · Max</small></button>
+          </div>
+        </div>
+
+        <div class="ad-modal-note">
+          Cài đặt được lưu tự động. Bạn vẫn có thể đổi nhân vật, bản đồ (Cổ điển / Viễn chinh), số người chơi và thời tiết ngay tại sảnh chờ 3D.
+        </div>
+
+        <button type="button" id="ad-launch-btn" class="ad-btn ad-btn-primary ad-btn-block ad-btn-lg">
+          <span>Triển khai vào sảnh chờ 3D →</span>
+        </button>
+      </div>
     </div>
-  </div></div>
-</div>
+  </dialog>
 
-<script type="module" src="/src/main.js"></script>
+  <div id="ad-toast" class="ad-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/src/landing/landing.js"></script>
 </body>
 </html>

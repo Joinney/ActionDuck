@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>ActionDuck — Tối Nay Ăn Vịt Quay | Game Battle Royale 3D trên web</title>
+  <meta name="description" content="Chơi miễn phí «Tối Nay Ăn Vịt Quay» (ActionDuck) ngay trên trình duyệt: battle royale 3D với 30–100 người nhảy dù — chọn điểm rơi, lục súng đạn và giáp, 14 loại phụ kiện súng, 4 loại xe điều khiển được, bom khói và lựu đạn, air drop, sống sót đến cuối trong vòng an toàn không ngừng thu hẹp; hỗ trợ chuột bàn phím, gamepad và điện thoại.">
+  <meta name="keywords" content="ActionDuck,Tối Nay Ăn Vịt Quay,game ăn vịt quay,battle royale,ăn vịt quay web,nhảy dù,3D bắn súng,sinh tồn,web game">
+  <meta name="application-name" content="ActionDuck">
+  <meta name="theme-color" content="#050607">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48x48.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="ActionDuck — Tối Nay Ăn Vịt Quay | Game Battle Royale 3D trên web">
+  <meta property="og:description" content="Battle royale 3D trên trình duyệt với 30–100 người nhảy dù, 2 bản đồ đảo lớn, nhiều hiệu ứng thời tiết, hỗ trợ chuột bàn phím, gamepad và cảm ứng.">
+  <style>html,body{margin:0;height:100%;background:#050607;color:#eef0ea;overflow:hidden}.hidden{display:none!important}</style>
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/menu.css">
+  <link rel="stylesheet" href="/src/styles/lobby.css">
+  <link rel="stylesheet" href="/src/styles/hud.css">
+  <link rel="stylesheet" href="/src/styles/touch.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" class="layer hidden">
+  <canvas id="compass" width="920" height="80"></canvas>
+  <div id="topright" class="sh"><div><b id="alive">30</b>Còn sống</div><div><b id="kills">0</b>Hạ gục</div></div>
+  <div id="feed"></div>
+  <div id="mapwrap"><div id="zoneinfo"><span id="zonetxt">Bão chờ</span><b id="zonetime">0:00</b></div><div id="zonebar"><i></i></div><canvas id="minimap" width="472" height="472"></canvas></div>
+  <div id="vitals">
+    <div id="hp"><i></i><u></u></div><div id="boost"><i></i></div>
+    <div id="gear"><span id="g-helm" class="off">Mũ <b>—</b></span><span id="g-vest" class="off">Giáp <b>—</b></span><span id="g-pack" class="off">Ba lô <b>—</b></span><span id="g-load">Tải <b>0/60</b></span><span id="g-pose">Tư thế <b>Đứng</b></span></div>
+  </div>
+  <div id="cast" class="hidden sh"><span></span><div><i></i></div></div>
+  <div id="weapons">
+    <div id="meds"><div><span>3 Băng gạc</span><b id="m-band">0</b></div><div><span>4 Hộp cứu thương</span><b id="m-kit">0</b></div><div><span>5 Nước tăng lực</span><b id="m-drink">0</b></div></div>
+    <div id="meds2"><div><span>6 Thuốc giảm đau</span><b id="m-pain">0</b></div><div><span>7 Adrenaline</span><b id="m-adr">0</b></div><div><span>G Lựu đạn</span><b id="m-frag">0</b></div><div><span>T Bom khói</span><b id="m-smoke">0</b></div><div><span>B Chai cháy</span><b id="m-molo">0</b></div><div><span>V Bom sáng</span><b id="m-flash">0</b></div></div>
+    <div class="slot" id="slot0"><k>1</k><n>Trống</n><a></a></div>
+    <div class="slot" id="slot1"><k>2</k><n>Trống</n><a></a></div>
+    <div class="slotm off" id="slotm"><k>X</k><span>Cận chiến</span><n>Không</n></div>
+  </div>
+  <div id="xhair"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="hitm"></div>
+  <div id="killb"></div>
+  <div id="pick"></div>
+  <div id="ammohint"></div>
+  <div id="dmg"><i></i><i></i><i></i></div>
+  <div id="vhud" class="hidden sh"><b id="vname"></b><span class="spd" id="vspd">0</span><small>km/h</small><div id="vhp"><i></i></div></div>
+  <div id="prompt" class="hidden sh"><k>F</k><span></span></div>
+  <div id="msg" class="sh"></div>
+  <div id="drop" class="hidden sh"><b><span id="alt">0</span><small>m</small></b><span id="droptxt"></span></div>
+  <div id="fps"></div>
+  <pre id="netdbg" class="hidden"></pre>
+</div>
+<div id="scope" class="layer hidden"><i></i></div>
+<div id="dot"></div>
+<div id="inv" class="hidden sh"><h3>Phụ kiện<small>Chạm phụ kiện đã gắn để gỡ · Tab đóng</small><button id="invx" title="Đóng">✕</button></h3><div id="invbody"></div></div>
+<div id="bigmap" class="layer hidden"><canvas id="mapc" width="1024" height="1024"></canvas></div>
+
+<div id="pause" class="layer hidden"><h2>Đã tạm dừng</h2><p>Chạm màn hình để tiếp tục chiến đấu · Nhấn ≡ trên gamepad để tiếp tục</p></div>
+<div id="rotate"><b>⟳</b>Xoay ngang điện thoại<small>Màn ngang mới nhìn rõ chiến trường và hiện đủ các nút</small></div>
+<div id="specbar" class="hidden"><div id="spectxt"></div><div class="sb"><button id="specprev">◀ Trước</button><button id="specnext">Kế tiếp ▶</button><button id="specback">Về kết quả</button></div><p>Space / ← → đổi · Enter về kết quả</p></div>
+<div id="end" class="layer hidden">
+  <h2 id="endtitle"></h2><p id="endsub"></p>
+  <div id="stats"><div><b id="s-rank">#1</b>Hạng</div><div><b id="s-kills">0</b>Hạ gục</div><div><b id="s-dmg">0</b>Gây sát thương</div><div><b id="s-time">0:00</b>Thời gian sống</div>
+    <div><b id="s-head">0</b>Hạ headshot</div><div><b id="s-long">—</b>Hạ xa nhất</div><div><b id="s-acc">—</b>Tỷ lệ trúng</div><div><b id="s-dist">0</b>Quãng đường di chuyển</div></div>
+  <canvas id="route" width="420" height="420"></canvas>
+  <p id="s-extra"></p>
+  <div class="endbtns"><button id="spec">Theo dõi</button><button id="again">Chơi lại</button></div>
+</div>
+
+<div id="menu" class="layer lobby">
+  <!-- Top PUBG-style Status Bar -->
+  <header class="l-topbar">
+    <div class="l-top-left">
+      <a href="./index.html" class="l-region" title="Về trang chủ ActionDuck">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>ASIA ▾</span>
+      </a>
+      <span class="l-top-brand"><b>ACTIONDUCK</b> · TỐI NAY ĂN VỊT QUAY</span>
+    </div>
+
+    <div class="l-top-right">
+      <div class="l-currencies" aria-label="Tài nguyên">
+        <span class="l-curr"><i class="l-coin l-coin-bp">BP</i><b>24,180</b></span>
+        <span class="l-curr"><i class="l-coin l-coin-uc">UC</i><b>666</b></span>
+        <span class="l-curr"><i class="l-coin l-coin-ag">AG</i><b>1,250</b></span>
+      </div>
+      <div class="l-top-icons">
+        <button id="bgm-btn" type="button" class="l-ico-btn" title="Bật / Tắt nhạc nền"><span>♪</span></button>
+        <button data-open="help" type="button" class="l-ico-btn" title="Hướng dẫn (H)">?</button>
+        <button data-open="settings" type="button" class="l-ico-btn" title="Cài đặt (O)">⚙</button>
+        <div class="l-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Center 3D Character Stage (interactive drag-to-rotate) -->
+  <section class="l-stage">
+    <canvas id="cprev" title="Kéo nhân vật để xoay"></canvas>
+  </section>
+
+  <!-- Top-Left Events & Pass Stack -->
+  <aside class="l-left-stack">
+    <button type="button" class="l-event-btn" data-lobby-toast="Sự kiện Tối Nay Ăn Vịt Quay: Sống sót Top 1 nhận huy hiệu Vịt Vàng!">
+      <span class="l-ev-ico">🎁</span>
+      <span class="l-ev-txt">Sự kiện mới</span>
+      <i class="l-red-dot"></i>
+    </button>
+    <button type="button" class="l-event-btn l-rp-card" data-lobby-toast="Royal Pass Mùa 1 đang mở miễn phí toàn bộ nhân vật 3D!">
+      <span class="l-rp-badge">RP</span>
+      <span class="l-ev-txt"><b>Royal Pass</b><small>Season 1</small></span>
+    </button>
+    <button type="button" class="l-event-btn" data-lobby-toast="Nhiệm vụ hôm nay: Nhảy dù 1 trận và hạ gục 3 đối thủ.">
+      <span class="l-ev-ico">📋</span>
+      <span class="l-ev-txt">Nhiệm vụ hàng ngày</span>
+    </button>
+  </aside>
+
+  <!-- Top-Right Navigation Rail -->
+  <aside class="l-right-rail">
+    <button type="button" class="l-rail-btn" data-toggle-panel="wardrobe">
+      <span class="l-rail-ico">🛒</span><b>CỬA HÀNG</b>
+    </button>
+    <button type="button" class="l-rail-btn l-rail-accent" data-toggle-panel="wardrobe">
+      <span class="l-rail-ico">🎒</span><b>KHO ĐỒ</b>
+    </button>
+    <button type="button" class="l-rail-btn" data-open="help">
+      <span class="l-rail-ico">🔧</span><b>XƯỞNG</b>
+    </button>
+    <button type="button" class="l-rail-btn" data-toggle-panel="map">
+      <span class="l-rail-ico">🏆</span><b>MÙA GIẢI</b>
+    </button>
+    <button type="button" class="l-rail-btn" data-open="settings">
+      <span class="l-rail-ico">⚙</span><b>CÀI ĐẶT</b>
+    </button>
+  </aside>
+
+  <!-- Bottom-Left Profile Card + Squad & Chat -->
+  <section class="l-bottom-left">
+    <div class="l-profile-card">
+      <div class="l-avatar-frame">
+        <img src="./assets/logo-actionduck.png" alt="ActionDuck Avatar">
+      </div>
+      <div class="l-profile-meta">
+        <div class="l-profile-name">ACTIONDUCK</div>
+        <div class="l-profile-sub">
+          <span class="l-lv">Lv. 56</span>
+          <span class="l-clan">『AD』</span>
+        </div>
+        <div class="l-profile-id">ID: 284719302 · <i>● Trực tuyến</i></div>
+      </div>
+    </div>
+
+    <div class="l-squad-chat">
+      <div class="l-squad-slots">
+        <button type="button" class="l-slot-add" data-lobby-toast="Chế độ Solo Battle Royale — vào trận ngay với 30–100 chiến binh!">+</button>
+        <button type="button" class="l-slot-add" data-lobby-toast="Chế độ Solo Battle Royale — vào trận ngay với 30–100 chiến binh!">+</button>
+        <button type="button" class="l-slot-add" data-lobby-toast="Chế độ Solo Battle Royale — vào trận ngay với 30–100 chiến binh!">+</button>
+      </div>
+      <div class="l-chat-bar">
+        <span class="l-chat-ico">💬</span>
+        <div class="l-chat-lines">
+          <div><b>[Thế giới]:</b> Chào mừng đến với ActionDuck — Tối Nay Ăn Vịt Quay!</div>
+          <div id="l-chat-wx"><b>[Hệ thống]:</b> Kéo nhân vật ở giữa để xoay 360° · Chọn KHO ĐỒ để đổi skin.</div>
+        </div>
+        <button type="button" id="l-bgm-mini" class="l-chat-audio" title="Bật / Tắt nhạc nền">🔊</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom-Center Quick Links & Loading Progress -->
+  <section class="l-bottom-center">
+    <div id="loadwrap"><div id="loadtxt">Khởi tạo renderer</div><div id="loadbar"><i></i></div></div>
+    <div id="padhint" data-on="0">🎮 Hỗ trợ gamepad · Nhấn phím bất kỳ trên gamepad để kết nối</div>
+    <nav class="l-quick-links">
+      <button type="button" data-toggle-panel="wardrobe">KHO ĐỒ</button>
+      <i></i>
+      <button type="button" data-toggle-panel="map">CHỌN MAP</button>
+      <i></i>
+      <button type="button" data-open="help">HƯỚNG DẪN</button>
+    </nav>
+  </section>
+
+  <!-- Bottom-Right Map Card + Big Start Button -->
+  <section class="l-bottom-right">
+    <button type="button" id="l-map-trigger" class="l-map-card" data-toggle-panel="map" title="Nhấn để đổi bản đồ, số người chơi và thời tiết">
+      <div class="l-map-card-top">chọn map ▾</div>
+      <div class="l-map-card-body">
+        <img id="l-map-thumb" src="./assets/landing/preview-classic.png" alt="Bản đồ hiện tại">
+        <div class="l-map-card-scrim"></div>
+        <div class="l-map-badge">★</div>
+        <div class="l-map-summary" id="l-map-summary">Cổ điển · 30 người · Ngẫu nhiên</div>
+      </div>
+    </button>
+    <button id="play" disabled><i></i><span>Đang tạo thế giới</span></button>
+  </section>
+
+  <!-- Slide-out Wardrobe / Character Selector Drawer (preserves #cards, #cname, #cdesc) -->
+  <div id="l-panel-wardrobe" class="l-drawer hidden">
+    <div class="l-drawer-head">
+      <div class="cinfo">
+        <small>KHO ĐỒ · CHỌN NHÂN VẬT 3D</small>
+        <b id="cname">—</b>
+        <em id="cdesc"></em>
+        <i>Kéo nhân vật ở giữa để xoay</i>
+      </div>
+      <button type="button" class="l-drawer-close" data-close-panels>✕</button>
+    </div>
+    <div class="cardrow">
+      <button class="carr prev" id="cardprev" aria-label="Nhóm nhân vật trước" title="Trước"></button>
+      <div id="cards"></div>
+      <button class="carr next" id="cardnext" aria-label="Nhóm nhân vật sau" title="Sau"></button>
+    </div>
+  </div>
+
+  <!-- Map / Match Configuration Panel (preserves all engine.js controls & hidden inputs) -->
+  <div id="l-panel-map" class="modal hidden">
+    <div class="panel l-map-modal">
+      <header>
+        <div>
+          <span id="eyebrow" class="l-eyebrow">BATTLE ROYALE · 30 người sinh tồn</span>
+          <h2>Chọn bản đồ &amp; Chế độ</h2>
+        </div>
+        <button type="button" class="x" data-close-panels>Đóng · Esc</button>
+      </header>
+      <p class="tag" id="tagline">Ba mươi lính dù đáp xuống một hòn đảo bị bão phóng xạ bao vây. Lục súng đạn và giáp, chiếm chỗ ẩn nấp, sống sót đến cuối trong vòng an toàn không ngừng thu hẹp.</p>
+      <div class="msec"><h3>Chế độ bản đồ</h3>
+        <div class="modes" data-group="mapsize">
+          <button class="mode" data-v="normal"><b>Cổ điển</b><small>Đảo chuẩn 1.6 km · Nhịp nhanh</small></button>
+          <button class="mode" data-v="large"><b>Viễn chinh</b><small>Đảo lớn 2.4 km · Nhiều thị trấn &amp; xe hơn</small></button>
+        </div>
+      </div>
+      <div class="msec"><h3>Số người</h3>
+        <div class="chips" data-group="players">
+          <button class="chip" data-v="30">30</button><button class="chip" data-v="50">50</button><button class="chip" data-v="70">70</button><button class="chip" data-v="100">100</button>
+        </div>
+      </div>
+      <div class="msec"><h3>Thời tiết</h3>
+        <div class="chips" data-group="weather">
+          <button class="chip" data-v="random">Ngẫu nhiên</button><button class="chip" data-v="clear">Trời quang</button><button class="chip" data-v="dawn">Bình minh</button><button class="chip" data-v="dusk">Hoàng hôn</button><button class="chip" data-v="overcast">Nhiều mây</button><button class="chip" data-v="fog">Sương mù dày</button><button class="chip" data-v="rain">Mưa nhỏ</button>
+        </div>
+        <div class="mhint" id="mhint"></div>
+      </div>
+      <p id="wxnow"></p>
+      <input type="hidden" id="mapsize"><input type="hidden" id="players"><input type="hidden" id="weather">
+      <div class="l-map-modal-foot">
+        <button type="button" class="l-confirm-btn" data-close-panels>Xác nhận cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="l-toast" class="l-toast hidden"></div>
+
+  <div id="m-help" class="modal hidden"><div class="panel help">
+    <header><h2>Hướng dẫn</h2>
+      <nav class="htabs" role="tablist"><button data-tab="kb" role="tab">Chuột &amp; bàn phím</button><button data-tab="pad" role="tab">Gamepad<i id="padstate"></i></button><button data-tab="touch" role="tab">Cảm ứng</button></nav>
+      <button class="x" data-close>Đóng · Esc</button></header>
+    <section class="htab" data-tab="kb">
+      <div id="help-kb"></div>
+      <ul class="tips">
+        <li>Máy bay vận tải bay qua đảo theo đường bay, nhấn F để nhảy dù; khi đủ gần mặt đất thì nhấn F lần nữa để mở dù.</li>
+        <li>Vòng an toàn thu hẹp theo từng giai đoạn, ở ngoài vòng sẽ mất máu liên tục; chấm đỏ nhấp nháy trên bản đồ nhỏ là tiếng súng gần đó.</li>
+        <li>Ngồi, nằm giúp giảm giật; giữ Q / E để nghiêng người, có thể bắn sau vật che chỉ để lộ nửa người.</li>
+      </ul>
+    </section>
+    <section class="htab" data-tab="pad">
+      <div id="help-pad"></div>
+      <ul class="tips">
+        <li>Bố cục Xbox; gamepad PS tương ứng A=✕ B=○ X=□ Y=△, LB / RB = L1 / R1, LT / RT = L2 / R2. Switch Pro và các gamepad tiêu chuẩn khác dùng được tương tự.</li>
+        <li>Cắm gamepad rồi nhấn phím bất kỳ trên gamepad để kết nối (yêu cầu của trình duyệt). Nếu máy cài driver tay ảo như DS4Windows, Steam sẽ xuất hiện thêm «gamepad ma», game chỉ nhận cái bạn đang nhấn.</li>
+        <li>Sau khi kết nối gamepad, gợi ý phím trong game đổi sang phím gamepad; chạm vào chuột hoặc bàn phím là đổi lại. Sắp ba lô cần chuột.</li>
+      </ul>
+    </section>
+    <section class="htab" data-tab="touch">
+      <div id="help-touch"></div>
+      <ul class="tips">
+        <li>Chơi trên điện thoại, máy tính bảng ở màn ngang. Khi vào game sẽ tự động toàn màn hình và khóa xoay ngang (Chrome Android hỗ trợ; Safari trên iPhone không được).</li>
+        <li>Lần đầu mở trên điện thoại, máy tính bảng mặc định đồ họa thấp; nếu mượt thì tăng trong Cài đặt, máy nóng hoặc giật thì hạ về thấp.</li>
+        <li>Cảm ứng dùng đồng thời với gamepad, bàn phím được: máy tính bảng cắm gamepad hoặc bàn phím Bluetooth vẫn chơi bình thường.</li>
+      </ul>
+    </section>
+  </div></div>
+
+  <div id="m-settings" class="modal hidden"><div class="panel">
+    <header><h2>Cài đặt</h2><button class="x" data-close>Đóng · Esc</button></header>
+    <div class="sets">
+      <label for="quality">Đồ họa</label><select id="quality"><option value="low">Thấp</option><option value="medium">Trung bình</option><option value="high">Cao</option><option value="ultra">Siêu cao</option></select><output></output>
+      <small>Đổi đồ họa sẽ tạo lại thế giới, mất khoảng 30 giây.</small>
+      <label for="volume">Âm lượng</label><input id="volume" type="range" min="0" max="1" step="0.05" value="0.8"><output id="o-vol"></output>
+      <label for="sens">Độ nhạy chuột</label><input id="sens" type="range" min="0.3" max="2.5" step="0.05" value="1"><output id="o-sens"></output>
+      <label for="touchsens">Độ nhạy cảm ứng</label><input id="touchsens" type="range" min="0.3" max="2.5" step="0.05" value="1"><output id="o-touchsens"></output>
+      <label for="padsens">Độ nhạy gamepad</label><input id="padsens" type="range" min="0.4" max="2.5" step="0.05" value="1"><output id="o-padsens"></output>
+    </div>
+  </div></div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

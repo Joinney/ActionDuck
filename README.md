@@ -1,4 +1,4 @@
-# ActionDuck — Tối Nay Ăn Gà (3D Battle Royale)
+# ActionDuck — Tối Nay Ăn Vịt Quay (3D Battle Royale)
 
 Game Battle Royale 3D chạy trực tiếp trên trình duyệt (30–100 người chơi, nhảy dù, 2 bản đồ đảo Cổ điển & Viễn chinh, nhiều hiệu ứng thời tiết, 4 mức đồ họa lên tới Siêu cao với bóng đổ 4K, MSAA 4x, Ambient Occlusion & God Rays), hỗ trợ chuột + bàn phím, gamepad và cảm ứng mobile.
 
