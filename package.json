@@ -1,0 +1,15 @@
+{
+  "name": "action-duck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ActionDuck — Game Battle Royale 3D trên trình duyệt",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3"
+  }
+}

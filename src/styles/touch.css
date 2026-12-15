@@ -1,0 +1,884 @@
+/* Mobile touch controls & responsive layouts */
+
+:root {
+  --b: clamp(44px, 12.5vmin, 76px);
+  --sl: max(14px, env(safe-area-inset-left));
+  --sr: max(14px, env(safe-area-inset-right));
+  --sb: max(10px, env(safe-area-inset-bottom));
+  --st: max(8px, env(safe-area-inset-top));
+}
+
+html.touch,html.touch body {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+html.touch #menu {
+  touch-action: pan-y;
+}
+
+html.touch #cprev {
+  touch-action: none;
+}
+
+html.touch .panel,html.touch #inv {
+  touch-action: pan-y;
+}
+
+#touch {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#hud {
+  z-index: 5;
+}
+
+html.touch #inv {
+  z-index: 8;
+}
+
+html.touch #bigmap {
+  z-index: 7;
+  pointer-events: auto;
+}
+
+#touch .tb {
+  all: unset;
+  position: absolute;
+  box-sizing: border-box;
+  width: calc(var(--s) * var(--b));
+  height: calc(var(--s) * var(--b));
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  background: #0a0c0c5c;
+  border: 1.5px solid rgba(255,255,255,.42);
+  color: #f2f3ee;
+  backdrop-filter: blur(3px);
+  font: 600 calc(var(--b) * .27) var(--ui);
+  letter-spacing: .04em;
+  text-shadow: 0 1px 2px rgba(0,0,0,.8);
+  transition: background .08s,transform .08s,opacity .2s;
+}
+
+#touch .tb[hidden] {
+  display: none;
+}
+
+#touch .tb.r {
+  right: calc(var(--sr) + var(--x) * var(--b) - var(--s) * var(--b) / 2);
+  bottom: calc(var(--sb) + var(--y) * var(--b) - var(--s) * var(--b) / 2);
+}
+
+#touch .tb.l {
+  left: calc(var(--sl) + var(--x) * var(--b) - var(--s) * var(--b) / 2);
+  bottom: calc(var(--sb) + var(--y) * var(--b) - var(--s) * var(--b) / 2);
+}
+
+#touch .tb.t {
+  right: calc(var(--sr) + var(--x) * var(--b) - var(--s) * var(--b) / 2);
+  top: calc(var(--st) + var(--y) * var(--b) - var(--s) * var(--b) / 2);
+  border-radius: 8px;
+  font-size: calc(var(--b) * .24);
+}
+
+#touch .tb small {
+  font-size: calc(var(--b) * .2);
+  color: var(--amber);
+  font-weight: 700;
+  line-height: 1;
+}
+
+#touch .tb small:empty {
+  display: none;
+}
+
+#touch .tb.down {
+  background: #f2b4416b;
+  transform: scale(.94);
+}
+
+#touch .tb.on {
+  background: #f2b4414d;
+  border-color: var(--amber);
+}
+
+#touch .tb.zero {
+  opacity: .45;
+}
+
+#touch .tb[data-b=fire],#touch .tb[data-b=fire2] {
+  background: #a01e1452;
+  border-color: #ff7864bf;
+  font-size: calc(var(--b) * .3);
+}
+
+#touch .tb[data-b=fire].down,#touch .tb[data-b=fire2].down {
+  background: #e63c288c;
+}
+
+#touch .tb[data-b=act] {
+  background: #f2b441d1;
+  border-color: var(--amber);
+  color: #14110a;
+  text-shadow: none;
+  font-size: calc(var(--b) * .3);
+}
+
+#touch .tb[data-b=act].gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#touch .tb[data-b=vboost] {
+  background: #f2b44138;
+  border-color: var(--amber);
+}
+
+#tstick {
+  position: absolute;
+  left: calc(var(--sl) + 2.1 * var(--b));
+  top: calc(100% - var(--sb) - 2 * var(--b));
+  width: calc(2.3 * var(--b));
+  height: calc(2.3 * var(--b));
+  margin: calc(-1.15 * var(--b)) 0 0 calc(-1.15 * var(--b));
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.3);
+  background: radial-gradient(circle,#ffffff0f,#ffffff05 70%);
+  opacity: .55;
+  pointer-events: none;
+  transition: opacity .15s;
+}
+
+#tstick.on {
+  opacity: 1;
+  transition: none;
+}
+
+#tstick i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(.9 * var(--b));
+  height: calc(.9 * var(--b));
+  margin: calc(-.45 * var(--b));
+  border-radius: 50%;
+  background: #f0f2ec8c;
+  box-shadow: 0 2px 8px #0006;
+}
+
+#tstick.run {
+  border-color: var(--amber);
+}
+
+#tstick.run i {
+  background: var(--amber);
+}
+
+#tstick.run:before {
+  content: "CHẠY NHANH";
+  position: absolute;
+  left: 50%;
+  top: -1.6em;
+  transform: translate(-50%);
+  font: 600 12px var(--ui);
+  letter-spacing: .3em;
+  color: var(--amber);
+  text-shadow: 0 1px 2px #000;
+}
+
+#touch[data-mode=inv] #tstick,#touch[data-mode=air] .tb[data-b=fire] {
+  display: none;
+}
+
+#touch[data-mode=inv] {
+  z-index: 9;
+  pointer-events: none;
+}
+
+#touch[data-mode=inv] .tb {
+  pointer-events: auto;
+}
+
+#invx {
+  display: none;
+}
+
+html.touch #inv h3 {
+  padding-right: calc(2.1 * var(--b));
+  align-items: center;
+}
+
+html.touch #invx {
+  all: unset;
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 12px;
+  padding: 0 10px;
+  font-size: 18px;
+  color: #fff;
+  border: 1px solid var(--line);
+}
+
+#rotate {
+  display: none;
+}
+
+html.touch.portrait #rotate {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #050607f0;
+  font-size: 20px;
+  letter-spacing: .2em;
+  text-align: center;
+}
+
+html.touch.portrait #menu:not(.hidden)~#rotate,html.touch.portrait #rotate:has(~#menu:not(.hidden)) {
+  display: none;
+}
+
+#rotate b {
+  font-size: 56px;
+  color: var(--amber);
+  animation: rot 2.4s ease-in-out infinite;
+}
+
+#rotate small {
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: #9ca196;
+}
+
+@keyframes rot {
+  0%,30% {
+    transform: rotate(0);
+  }
+
+  60%,to {
+    transform: rotate(-90deg);
+  }
+}
+
+html.touch #mapwrap {
+  left: var(--sl);
+  right: auto;
+  top: var(--st);
+  bottom: auto;
+  width: min(26vh,170px,22vw);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+html.touch #minimap {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+html.touch #zoneinfo {
+  font-size: 10px;
+  padding: 4px 6px 3px;
+  margin-bottom: 3px;
+  letter-spacing: .02em;
+}
+
+html.touch #zonebar {
+  margin-bottom: 3px;
+}
+
+html.touch #compass {
+  top: var(--st);
+  width: min(340px,40vw);
+  height: auto;
+  aspect-ratio: 920 / 80;
+}
+
+html.touch #topright {
+  top: var(--st);
+  right: calc(var(--sr) + 2 * var(--b));
+  font-size: 11px;
+}
+
+html.touch #topright div {
+  padding: 4px 8px 3px;
+}
+
+html.touch #topright b {
+  font-size: 17px;
+}
+
+html.touch #feed {
+  top: calc(var(--st) + 44px);
+  right: calc(var(--sr) + 2 * var(--b));
+  font-size: 11px;
+}
+
+html.touch #feed div:nth-child(n+4) {
+  display: none;
+}
+
+html.touch #weapons {
+  left: 50%;
+  bottom: calc(var(--sb) + 30px);
+  transform: translate(-50%);
+  flex-direction: row;
+  width: auto;
+  gap: 4px;
+  align-items: stretch;
+}
+
+html.touch #meds,html.touch #meds2 {
+  display: none;
+}
+
+html.touch .slot n {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+html.touch #zoneinfo span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+html.touch .slot {
+  width: min(128px,15vw);
+  padding: 4px 8px;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+html.touch .slot k {
+  display: none;
+}
+
+html.touch .slot n {
+  font-size: 12px;
+}
+
+html.touch .slot n small {
+  font-size: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.touch .slot a {
+  font-size: 16px;
+}
+
+html.touch .slot a small {
+  font-size: 10px;
+}
+
+html.touch .slotm {
+  margin: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 3px 8px;
+  font-size: 10px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+html.touch .slotm k {
+  display: none;
+}
+
+html.touch #vitals {
+  bottom: var(--sb);
+  width: min(330px,40vw);
+}
+
+html.touch #hp {
+  height: 10px;
+}
+
+html.touch #gear {
+  display: none;
+}
+
+html.touch #msg {
+  top: 17%;
+  font-size: 17px;
+}
+
+html.touch #msg small {
+  font-size: 11px;
+}
+
+html.touch #prompt {
+  top: auto;
+  left: auto;
+  transform: none;
+  right: calc(var(--sr) + 5.65 * var(--b));
+  bottom: calc(var(--sb) + 3.6 * var(--b) - 13px);
+  font-size: 12px;
+  padding: 5px 10px 4px;
+  max-width: 34vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.touch #prompt k {
+  display: none;
+}
+
+html.touch #pick {
+  left: calc(50% + 50px);
+  font-size: 11px;
+}
+
+html.touch #cast {
+  bottom: calc(var(--sb) + 92px);
+}
+
+html.touch #drop {
+  bottom: calc(var(--sb) + 2.6 * var(--b));
+}
+
+html.touch #drop b {
+  font-size: 28px;
+}
+
+html.touch #vhud {
+  bottom: calc(var(--sb) + 86px);
+  padding: 4px 12px;
+}
+
+html.touch #vhud .spd {
+  font-size: 24px;
+}
+
+html.touch #ammohint {
+  top: calc(50% + 46px);
+  font-size: 11px;
+}
+
+html.touch #killb {
+  top: 58%;
+}
+
+html.touch #killb b {
+  font-size: 18px;
+}
+
+html.touch #killb span {
+  font-size: 15px;
+}
+
+html.touch #inv {
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  padding: 10px 12px;
+  width: min(860px,calc(100vw - 2 * var(--sl)));
+}
+
+html.touch #inv .is,html.touch #inv .ii {
+  padding: 9px;
+}
+
+html.touch #inv button {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+html.touch #padtip {
+  top: 46px;
+}
+
+html.touch #fps {
+  display: none;
+}
+
+html.touch #specbar {
+  bottom: var(--sb);
+  padding: 8px 12px 6px;
+}
+
+html.touch #specbar button {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+html.touch #specbar p {
+  display: none;
+}
+
+html.touch #specbar {
+  z-index: 30;
+}
+
+@media (max-height: 560px) {
+  #end h2 {
+    font-size: 40px;
+  }
+
+  #end p {
+    margin: 6px 0 14px;
+    font-size: 12px;
+  }
+
+  #end #route {
+    display: none;
+  }
+
+  #end #s-extra {
+    margin: 8px 0 12px;
+  }
+
+  #stats {
+    gap: 8px 30px;
+  }
+
+  #stats b {
+    font-size: 26px;
+  }
+
+  #stats div {
+    font-size: 10px;
+  }
+
+  #again,#spec {
+    padding: 11px 30px;
+    font-size: 14px;
+  }
+
+  #pause h2 {
+    font-size: 28px;
+  }
+
+  .panel {
+    max-height: calc(100vh - 20px);
+    padding: 16px 18px 18px;
+  }
+
+  .panel header {
+    margin-bottom: 12px;
+  }
+
+  .panel h2 {
+    font-size: 17px;
+  }
+}
+
+html.touch #padhint,html.touch .mnav kbd {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  html.touch #weapons {
+    top: calc(var(--st) + 44px);
+    bottom: auto;
+  }
+
+  html.touch #vitals {
+    bottom: auto;
+    top: calc(var(--st) + 96px);
+  }
+
+  html.touch #cast {
+    bottom: auto;
+    top: calc(var(--st) + 120px);
+  }
+}
+
+@media (max-height: 560px) and (min-width: 560px) {
+  #menu {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+    grid-template-rows: auto minmax(0,1fr) auto;
+    padding: var(--st) var(--sr) var(--sb) var(--sl);
+    overflow: hidden;
+  }
+
+  .brand {
+    font-size: 10px;
+    letter-spacing: .3em;
+  }
+
+  .brand b {
+    font-size: 12px;
+    letter-spacing: .3em;
+  }
+
+  #menu .mnav button {
+    padding: 7px 12px 6px;
+    font-size: 12px;
+  }
+
+  .mleft {
+    grid-row: 2 / 4;
+    justify-content: flex-start;
+    overflow-y: auto;
+    min-height: 0;
+    padding: 8px 10px 4px 0;
+    max-width: none;
+  }
+
+  #menu h1 {
+    font-size: 34px;
+  }
+
+  #menu h1 span {
+    font-size: 10px;
+    letter-spacing: .3em;
+    margin-bottom: .6em;
+  }
+
+  #menu p.tag {
+    display: none;
+  }
+
+  .msec {
+    margin: 10px 0 0;
+  }
+
+  .msec h3 {
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+
+  #menu .mode {
+    padding: 7px 10px 6px;
+  }
+
+  .mode b {
+    font-size: 14px;
+  }
+
+  .mode small {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  #menu .chip {
+    min-width: 38px;
+    padding: 7px 9px 6px;
+    font-size: 12px;
+  }
+
+  #wxnow {
+    margin-top: 8px;
+    font-size: 10px;
+  }
+
+  .mhint {
+    margin-top: 4px;
+  }
+
+  .mright {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  #cprev {
+    right: 18%;
+    bottom: 74px;
+    height: calc(100% - 78px);
+  }
+
+  .cinfo {
+    top: 4%;
+    max-width: 180px;
+  }
+
+  .cinfo b {
+    font-size: 17px;
+    margin-top: 4px;
+  }
+
+  .cinfo em {
+    display: none;
+  }
+
+  .cinfo i {
+    margin-top: 6px;
+    font-size: 9px;
+  }
+
+  #cards {
+    gap: 5px;
+  }
+
+  #menu .carr {
+    width: 22px;
+    height: 40px;
+  }
+
+  #menu .card {
+    width: 58px;
+    flex-shrink: 0;
+  }
+
+  .card .ph {
+    height: 50px;
+  }
+
+  .card img {
+    height: 64px;
+  }
+
+  .card span {
+    font-size: 9px;
+    padding: 3px 2px 4px;
+  }
+
+  .card .tagx {
+    display: none;
+  }
+
+  .mbot {
+    grid-column: 2;
+    padding-top: 8px;
+    gap: 12px;
+  }
+
+  #menu #play {
+    padding: 12px 28px 11px 20px;
+    font-size: 16px;
+    gap: 10px;
+    clip-path: polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);
+  }
+
+  #loadwrap {
+    position: absolute;
+    margin: 0;
+    left: var(--sl);
+    bottom: var(--sb);
+    width: min(220px,26vw);
+  }
+
+  #loadtxt {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  .mleft {
+    padding-bottom: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  #menu {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto minmax(380px,52vh) auto;
+    padding: var(--st) var(--sr) 0 var(--sl);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .mtop {
+    grid-column: 1;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .mleft {
+    grid-row: 2;
+    padding-top: 14px;
+  }
+
+  #menu h1 {
+    font-size: 44px;
+  }
+
+  #menu p.tag {
+    margin: 10px 0 14px;
+    font-size: 13px;
+  }
+
+  .mright {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  #cprev {
+    right: 50%;
+    transform: translate(50%);
+    bottom: 112px;
+    height: calc(100% - 150px);
+  }
+
+  .cinfo {
+    top: 0;
+  }
+
+  .cinfo b {
+    font-size: 20px;
+  }
+
+  .cinfo em {
+    display: none;
+  }
+
+  #menu .carr {
+    width: 24px;
+    height: 52px;
+  }
+
+  #menu .card {
+    width: 72px;
+    flex-shrink: 0;
+  }
+
+  .card .ph {
+    height: 64px;
+  }
+
+  .card img {
+    height: 84px;
+  }
+
+  .mbot {
+    grid-column: 1;
+    grid-row: 4;
+    position: sticky;
+    bottom: 0;
+    justify-content: center;
+    padding: 12px 0 calc(var(--sb) + 4px);
+    background: linear-gradient(0deg,#040606f2 60%,#04060600);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #menu #play {
+    width: 100%;
+    justify-content: center;
+    padding: 15px 20px 14px;
+    font-size: 18px;
+  }
+
+  #loadwrap {
+    position: static;
+    width: 100%;
+  }
+
+  .mleft {
+    padding-bottom: 0;
+  }
+}

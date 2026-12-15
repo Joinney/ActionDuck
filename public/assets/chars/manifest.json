@@ -1,0 +1,449 @@
+{
+ "_doc": "Danh sách mô hình nhân vật ngoài. player chỉ định hình người chơi; xóa file này hoặc glb tương ứng sẽ quay về nhân vật thủ tục. rig là điểm chuẩn xương theo tọa độ mô hình gốc [độ cao y, hai bên |z|, phía trước x], face=-1 nghĩa là mô hình gốc hướng về -X. fit là tham số khớp trang bị. Xem docs/角色与动作-character.md",
+ "player": "shades-grey",
+ "heights": {
+  "male": 1.9,
+  "female": 1.86
+ },
+ "gaitDonor": "bluehair-rigged",
+ "chars": {
+  "teocomeback": {
+   "file": "teocomeback.glb",
+   "desc": "Nhân vật tùy chỉnh từ model teocomeback.glb.",
+   "name": "Tèo Comeback",
+   "gender": "male",
+   "rig": {
+    "hip": [
+     -0.01,
+     0.058,
+     0
+    ],
+    "knee": [
+     -0.22,
+     0.085,
+     0
+    ],
+    "ankle": [
+     -0.46,
+     0.11,
+     -0.04
+    ],
+    "toe": [
+     -0.48,
+     0.12,
+     0.07
+    ],
+    "sh": [
+     0.26,
+     0.105,
+     -0.032
+    ],
+    "el": [
+     0.11,
+     0.123,
+     -0.027
+    ],
+    "wr": [
+     0.02,
+     0.125,
+     -0.004
+    ],
+    "tip": [
+     -0.075,
+     0.121,
+     0.006
+    ]
+   },
+   "fit": {}
+  },
+  "shades-grey": {
+   "file": "shades-grey.glb",
+   "desc": "Kính đen, sơ mi xám kèm cà vạt, quần dài công sở.",
+   "name": "Nam công sở kính đen",
+   "src": "墨镜灰衫工装男性_自带骨骼.glb",
+   "rigged": true,
+   "face": "z",
+   "gender": "male",
+   "fit": {}
+  },
+  "street-teen": {
+   "file": "street-teen.glb",
+   "desc": "Tóc ngắn nhuộm nhiều màu, áo mũ cam-đỏ gradient, túi đeo chéo.",
+   "name": "Thiếu niên cá tính",
+   "src": "潮流少年_自带骨骼.glb",
+   "rigged": true,
+   "face": "z",
+   "gender": "male",
+   "fit": {
+    "helmet": 1.26,
+    "helmetY": 0,
+    "helmetZ": 0.03
+   }
+  },
+  "bluehair-rigged": {
+   "file": "bluehair-rigged.glb",
+   "desc": "Tóc đuôi ngựa xanh, áo ngắn không tay xanh lính và váy ngắn, đeo bao súng trên đùi, bốt cổ cao.",
+   "name": "Nữ tóc xanh váy ngắn",
+   "src": "tripo_rigged.glb",
+   "rigged": true,
+   "face": "z",
+   "gender": "female",
+   "fit": {}
+  }
+ },
+ "_hidden_doc": "Nhân vật hidden: true tạm không công khai (theo yêu cầu người dùng 2026-11-16): không hiện ở màn hình chính, mặc định không tải, bản phát hành không kèm; vẫn xem được trong Xưởng nhân vật (có nhãn «Chưa có»), thêm ?char=<mã> vào URL game là dùng được trực tiếp. Bỏ cờ này là khôi phục.",
+ "_test_doc": "Nhân vật test: true là hình ảnh giai đoạn thử nghiệm, tạo hình và logo quần áo tham khảo người thật, chỉ dùng để test cục bộ; bản phát hành mặc định không kèm (chỉ kèm khi chạy node tools/build.mjs --with-test).",
+ "_hold_doc": "Nhân vật tạm ngừng dùng: khi tải không đọc phần này (chỉ đọc chars), không hiện ở màn hình chính, bản phát hành không kèm. Mô hình và ảnh đại diện đã chuyển sang assets_src/chars_hold/built/. Khi khôi phục, đưa mục về chars và file về assets/chars/.",
+ "hold": {
+  "bluehair-cargo-old": {
+   "file": "bluehair-cargo-old.glb",
+   "desc": "Tóc đuôi ngựa xanh, áo ngắn không tay xanh lính, quần dài công sở với bọc bảo vệ gối và bốt cổ cao.",
+   "name": "Nữ tóc xanh công sở",
+   "src": "蓝发军绿工装女性_换头.glb",
+   "rig": {
+    "hip": [
+     0,
+     0.06,
+     0
+    ],
+    "knee": [
+     -0.2,
+     0.085,
+     0.005
+    ],
+    "ankle": [
+     -0.45,
+     0.112,
+     -0.015
+    ],
+    "toe": [
+     -0.48,
+     0.12,
+     0.08
+    ],
+    "sh": [
+     0.265,
+     0.098,
+     -0.02
+    ],
+    "el": [
+     0.155,
+     0.112,
+     -0.02
+    ],
+    "wr": [
+     0.028,
+     0.146,
+     0.032
+    ],
+    "tip": [
+     0,
+     0.158,
+     0.03
+    ]
+   },
+   "fit": {}
+  },
+  "hoodie-grey": {
+   "file": "hoodie-grey.glb",
+   "desc": "Tóc ngắn nâu sẫm, áo mũ khóa đen, quần công sở xám-xanh và bọc bảo vệ gối.",
+   "name": "Nam áo mũ",
+   "src": "OpenAI连帽衫男性.glb",
+   "test": true,
+   "rig": {
+    "hip": [
+     -0.01,
+     0.058,
+     0
+    ],
+    "knee": [
+     -0.22,
+     0.085,
+     0
+    ],
+    "ankle": [
+     -0.46,
+     0.11,
+     -0.04
+    ],
+    "toe": [
+     -0.48,
+     0.12,
+     0.07
+    ],
+    "sh": [
+     0.26,
+     0.105,
+     -0.032
+    ],
+    "el": [
+     0.11,
+     0.123,
+     -0.027
+    ],
+    "wr": [
+     0.02,
+     0.125,
+     -0.004
+    ],
+    "tip": [
+     -0.075,
+     0.121,
+     0.006
+    ]
+   },
+   "fit": {}
+  },
+  "jacket-x": {
+   "file": "jacket-x.glb",
+   "desc": "Tóc ngắn nâu sẫm, áo da moto đen với quần chiến thuật và bọc bảo vệ gối.",
+   "name": "Nam áo da moto",
+   "src": "X标志皮夹克男性.glb",
+   "test": true,
+   "rig": {
+    "hip": [
+     -0.01,
+     0.058,
+     0
+    ],
+    "knee": [
+     -0.22,
+     0.085,
+     0
+    ],
+    "ankle": [
+     -0.46,
+     0.11,
+     -0.04
+    ],
+    "toe": [
+     -0.48,
+     0.12,
+     0.07
+    ],
+    "sh": [
+     0.26,
+     0.105,
+     -0.032
+    ],
+    "el": [
+     0.11,
+     0.123,
+     -0.027
+    ],
+    "wr": [
+     0.02,
+     0.125,
+     -0.004
+    ],
+    "tip": [
+     -0.075,
+     0.121,
+     0.006
+    ]
+   },
+   "fit": {}
+  },
+  "shades-grey-old": {
+   "file": "shades-grey-old.glb",
+   "desc": "Kính đen, sơ mi xám kèm cà vạt, quần dài công sở.",
+   "name": "Nam công sở kính đen",
+   "src": "墨镜灰衫工装男性.glb",
+   "rig": {
+    "hip": [
+     -0.01,
+     0.058,
+     0
+    ],
+    "knee": [
+     -0.22,
+     0.085,
+     0
+    ],
+    "ankle": [
+     -0.46,
+     0.11,
+     -0.04
+    ],
+    "toe": [
+     -0.48,
+     0.12,
+     0.07
+    ],
+    "sh": [
+     0.265,
+     0.12,
+     -0.015
+    ],
+    "el": [
+     0.11,
+     0.15,
+     -0.035
+    ],
+    "wr": [
+     0.025,
+     0.172,
+     0
+    ],
+    "tip": [
+     -0.06,
+     0.175,
+     0.02
+    ]
+   },
+   "fit": {}
+  },
+  "street-teen-old": {
+   "file": "street-teen-old.glb",
+   "desc": "Tóc ngắn nhuộm nhiều màu, áo mũ cam-đỏ gradient, túi đeo chéo.",
+   "name": "Thiếu niên cá tính",
+   "src": "潮流少年_三视图_彩色.glb",
+   "rig": {
+    "hip": [
+     -0.03,
+     0.058,
+     0
+    ],
+    "knee": [
+     -0.24,
+     0.08,
+     0
+    ],
+    "ankle": [
+     -0.46,
+     0.1,
+     -0.03
+    ],
+    "toe": [
+     -0.48,
+     0.11,
+     0.08
+    ],
+    "sh": [
+     0.26,
+     0.11,
+     -0.02
+    ],
+    "el": [
+     0.1,
+     0.13,
+     -0.03
+    ],
+    "wr": [
+     0,
+     0.135,
+     0
+    ],
+    "tip": [
+     -0.08,
+     0.14,
+     0.02
+    ]
+   },
+   "fit": {
+    "helmet": 1.26,
+    "helmetY": 0,
+    "helmetZ": 0.03
+   }
+  },
+  "helmet-grey": {
+   "file": "helmet-grey.glb",
+   "desc": "Trang phục công sở sơ mi xám kèm mũ bảo hiểm, sơ mi với cà vạt.",
+   "name": "Nam công sở mũ bảo hiểm",
+   "src": "头盔灰衫工装男性.glb",
+   "face": -1,
+   "rig": {
+    "hip": [
+     -0.01,
+     0.058,
+     0
+    ],
+    "knee": [
+     -0.22,
+     0.085,
+     0
+    ],
+    "ankle": [
+     -0.46,
+     0.11,
+     -0.04
+    ],
+    "toe": [
+     -0.48,
+     0.12,
+     0.07
+    ],
+    "sh": [
+     0.265,
+     0.12,
+     -0.015
+    ],
+    "el": [
+     0.11,
+     0.15,
+     -0.035
+    ],
+    "wr": [
+     0.025,
+     0.172,
+     0
+    ],
+    "tip": [
+     -0.06,
+     0.175,
+     0.02
+    ]
+   },
+   "fit": {}
+  },
+  "longsleeve-black": {
+   "file": "longsleeve-black.glb",
+   "desc": "Áo tay dài đen và quần công sở, gọn gàng sắc sảo.",
+   "name": "Nam công sở tay dài đen",
+   "src": "黑色长袖工装男性.glb",
+   "rig": {
+    "hip": [
+     -0.015,
+     0.06,
+     0
+    ],
+    "knee": [
+     -0.22,
+     0.085,
+     0
+    ],
+    "ankle": [
+     -0.46,
+     0.1,
+     -0.035
+    ],
+    "toe": [
+     -0.48,
+     0.11,
+     0.07
+    ],
+    "sh": [
+     0.265,
+     0.12,
+     -0.015
+    ],
+    "el": [
+     0.11,
+     0.148,
+     -0.035
+    ],
+    "wr": [
+     0.015,
+     0.17,
+     0
+    ],
+    "tip": [
+     -0.07,
+     0.172,
+     0.02
+    ]
+   },
+   "fit": {}
+  }
+ }
+}
