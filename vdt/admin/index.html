@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ActionDuck Admin — Quản Lý Vũ Khí</title>
+  <meta name="theme-color" content="#080b0f">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>html,body{margin:0;background:#080b0f;color:#eef2f7}</style>
+  <link rel="stylesheet" href="/src/admin/admin.css">
+</head>
+<body>
+  <header class="adm-topbar">
+    <div class="adm-brand">
+      <img src="../../assets/logo-actionduck.png" alt="ActionDuck" class="adm-logo" width="40" height="40">
+      <div>
+        <strong>ACTION DUCK · ADMIN</strong>
+        <small>VDT WEAPON BALANCE &amp; ARMORY CONSOLE</small>
+      </div>
+    </div>
+
+    <div class="adm-top-actions">
+      <button type="button" id="btn-export" class="adm-btn adm-btn-ghost">Xuất JSON</button>
+      <label class="adm-btn adm-btn-ghost adm-file-btn">
+        Nhập JSON
+        <input type="file" id="input-import" accept="application/json" hidden>
+      </label>
+      <button type="button" id="btn-reset-all" class="adm-btn adm-btn-danger">Khôi phục tất cả</button>
+      <a href="../../index.html" class="adm-btn adm-btn-ghost">Trang chủ</a>
+      <a href="../../play.html" class="adm-btn adm-btn-primary">Mở game test →</a>
+    </div>
+  </header>
+
+  <main class="adm-shell">
+    <!-- KPI Overview -->
+    <section class="adm-kpis" aria-label="Tổng quan kho vũ khí">
+      <div class="adm-kpi">
+        <span>TỔNG VŨ KHÍ</span>
+        <strong id="kpi-total">7</strong>
+      </div>
+      <div class="adm-kpi">
+        <span>ĐÃ TÙY CHỈNH</span>
+        <strong id="kpi-modified" class="is-amber">0</strong>
+      </div>
+      <div class="adm-kpi">
+        <span>DPS CAO NHẤT</span>
+        <strong id="kpi-top-dps">—</strong>
+      </div>
+      <div class="adm-kpi">
+        <span>ĐỒNG BỘ GAME ENGINE</span>
+        <strong id="kpi-sync" class="is-green">● Sẵn sàng</strong>
+      </div>
+    </section>
+
+    <div class="adm-workspace">
+      <!-- Left Sidebar: Weapon List -->
+      <aside class="adm-sidebar">
+        <div class="adm-side-head">
+          <input type="search" id="weapon-search" class="adm-search" placeholder="Tìm súng (KR-7, M-98, 9mm...)" autocomplete="off">
+          <div class="adm-filters" role="tablist" aria-label="Lọc chế độ bắn">
+            <button type="button" class="adm-filter is-active" data-filter="all">Tất cả</button>
+            <button type="button" class="adm-filter" data-filter="auto">Tự động</button>
+            <button type="button" class="adm-filter" data-filter="semi">Bán tự động</button>
+          </div>
+        </div>
+        <div id="weapon-list" class="adm-weapon-list"></div>
+      </aside>
+
+      <!-- Main Editor -->
+      <section class="adm-editor">
+        <div class="adm-editor-head">
+          <div>
+            <div class="adm-ed-tags">
+              <span id="ed-id" class="adm-chip adm-chip-amber">AR</span>
+              <span id="ed-category" class="adm-chip">Súng trường</span>
+              <span id="ed-status" class="adm-chip adm-chip-muted">Mặc định</span>
+            </div>
+            <h1 id="ed-title">KR-7 Súng trường</h1>
+          </div>
+
+          <div class="adm-ed-actions">
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-preset="laser">Preset Không giật</button>
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-preset="op">Preset Siêu cấp</button>
+            <button type="button" id="btn-reset-one" class="adm-btn adm-btn-ghost adm-btn-sm">Khôi phục súng</button>
+            <button type="button" id="btn-save" class="adm-btn adm-btn-primary">Lưu &amp; Áp dụng vào Game</button>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Weapon Showcase -->
+        <div class="adm-stage-wrap">
+          <canvas id="weapon-3d-canvas" class="adm-stage-canvas" title="Kéo để xoay 360° · Cuộn để phóng to/thu nhỏ"></canvas>
+          <div class="adm-stage-badge">3D WEAPON DEMO · Kéo xoay 360° · Cuộn để zoom</div>
+          <div class="adm-stage-controls">
+            <button type="button" id="btn-test-fire" class="adm-btn adm-btn-primary adm-btn-sm" title="Nhấn hoặc giữ để bắn thử (kèm tiếng súng theo từng khẩu)">🔥 Bắn thử (Giữ)</button>
+            <button type="button" id="btn-test-reload" class="adm-btn adm-btn-ghost adm-btn-sm" title="Nghe thử tiếng nạp đạn thật của khẩu này">🔄 Nạp đạn</button>
+            <button type="button" id="btn-test-hs" class="adm-btn adm-btn-ghost adm-btn-sm" title="Nghe thử tiếng Headshot">💀 Headshot</button>
+            <button type="button" id="btn-test-dk" class="adm-btn adm-btn-ghost adm-btn-sm" title="Nghe thử tiếng Double Kill">⚡ Double Kill</button>
+            <button type="button" id="btn-suppressed" class="adm-btn adm-btn-ghost adm-btn-sm" aria-pressed="false" title="Bật/tắt nòng giảm thanh khi bắn thử">🔇 Giảm thanh: Tắt</button>
+            <label class="adm-btn adm-btn-ghost adm-btn-sm" title="Tải file âm thanh .mp3 / .wav tiếng súng thật cho khẩu này (áp dụng cả trong game)">
+              <span id="sfx-upload-label">🎵 Nạp tiếng (.mp3/.wav)</span>
+              <input type="file" id="input-sfx-file" accept="audio/*" hidden>
+            </label>
+            <button type="button" id="btn-clear-sfx" class="adm-btn adm-btn-danger adm-btn-sm" hidden title="Xóa file âm thanh tùy chỉnh của khẩu này">✕ Xóa tiếng</button>
+            <button type="button" id="btn-auto-spin" class="adm-btn adm-btn-ghost adm-btn-sm is-on" aria-pressed="true">⟳ Xoay: Bật</button>
+            <button type="button" id="btn-reset-cam" class="adm-btn adm-btn-ghost adm-btn-sm">↺ Góc chuẩn</button>
+          </div>
+        </div>
+
+        <!-- Live Combat Metrics -->
+        <div class="adm-metrics-row">
+          <div class="adm-metric-card">
+            <span>DPS LÝ THUYẾT</span>
+            <strong id="m-dps">0</strong>
+            <small>sát thương / giây</small>
+          </div>
+          <div class="adm-metric-card">
+            <span>TỔNG DAME / BĂNG</span>
+            <strong id="m-magdmg">0</strong>
+            <small>1 băng đạn đầy</small>
+          </div>
+          <div class="adm-metric-card">
+            <span>PHÁT HẠ 100 HP</span>
+            <strong id="m-stk">0</strong>
+            <small>không giáp (thân)</small>
+          </div>
+          <div class="adm-metric-card">
+            <span>XẢ HẾT BĂNG</span>
+            <strong id="m-dump">0s</strong>
+            <small>thời gian bắn liên tục</small>
+          </div>
+        </div>
+
+        <!-- Visual Stat Bars -->
+        <div class="adm-bars-panel">
+          <div class="adm-bar-item">
+            <div class="adm-bar-label"><span>Hỏa lực (Damage)</span><b id="bar-dmg-val">0</b></div>
+            <div class="adm-bar-track"><i id="bar-dmg" class="is-amber"></i></div>
+          </div>
+          <div class="adm-bar-item">
+            <div class="adm-bar-label"><span>Tốc độ bắn (RPM)</span><b id="bar-rpm-val">0</b></div>
+            <div class="adm-bar-track"><i id="bar-rpm" class="is-sky"></i></div>
+          </div>
+          <div class="adm-bar-item">
+            <div class="adm-bar-label"><span>Độ ổn định (Kiểm soát giật)</span><b id="bar-ctrl-val">0%</b></div>
+            <div class="adm-bar-track"><i id="bar-ctrl" class="is-green"></i></div>
+          </div>
+          <div class="adm-bar-item">
+            <div class="adm-bar-label"><span>Tầm hiệu quả (Range)</span><b id="bar-rng-val">0m</b></div>
+            <div class="adm-bar-track"><i id="bar-rng" class="is-crimson"></i></div>
+          </div>
+        </div>
+
+        <!-- Editable Form -->
+        <form id="weapon-form" class="adm-form" autocomplete="off">
+          <div class="adm-form-section">
+            <h2>Thông tin hiển thị</h2>
+            <div class="adm-grid-4">
+              <label class="adm-field">
+                <span>Tên súng đầy đủ</span>
+                <input type="text" name="name" maxlength="40" required>
+              </label>
+              <label class="adm-field">
+                <span>Tên ngắn (HUD)</span>
+                <input type="text" name="short" maxlength="14" required>
+              </label>
+              <label class="adm-field">
+                <span>Loại đạn hiển thị</span>
+                <input type="text" name="ammo" maxlength="20" required>
+              </label>
+              <label class="adm-field">
+                <span>Chế độ bắn</span>
+                <select name="auto">
+                  <option value="true">Tự động (Auto)</option>
+                  <option value="false">Bán tự động (Single)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="adm-form-section">
+            <h2>Thông số sát thương &amp; băng đạn</h2>
+            <div id="sliders-combat" class="adm-sliders-grid"></div>
+          </div>
+
+          <div class="adm-form-section">
+            <h2>Độ giật, độ tỏa &amp; tầm ngắm</h2>
+            <div id="sliders-handling" class="adm-sliders-grid"></div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="adm-toast" class="adm-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/src/admin/admin.js"></script>
+</body>
+</html>

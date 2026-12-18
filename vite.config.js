@@ -21,6 +21,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         play: resolve(import.meta.dirname, 'play.html'),
+        admin: resolve(import.meta.dirname, 'vdt/admin/index.html'),
       },
     },
   },
