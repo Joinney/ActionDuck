@@ -168,10 +168,39 @@ const initLobbyUI = () => {
   setTimeout(syncMapCard, 1500);
 };
 
+// 3. Phím tắt Ctrl + P để ẩn / hiện toàn bộ UI (chế độ quay phim / chụp ảnh sạch)
+const initUiToggleShortcut = () => {
+  const hint = document.createElement('div');
+  hint.id = 'ui-toggle-hint';
+  document.body.appendChild(hint);
+  let timer = null;
+
+  const flashHint = (text) => {
+    hint.textContent = text;
+    hint.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => hint.classList.remove('show'), 1400);
+  };
+
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        e.stopPropagation();
+        const hidden = document.documentElement.classList.toggle('ui-hidden');
+        flashHint(hidden ? 'Đã ẩn UI · Nhấn Ctrl + P để hiện lại' : 'Đã hiện lại UI');
+      }
+    },
+    true
+  );
+};
+
 initLobbyBgm();
 initLobbyUI();
+initUiToggleShortcut();
 
-// 3. Khởi chạy game engine 3D (Three.js + gameplay)
+// 4. Khởi chạy game engine 3D (Three.js + gameplay)
 import('./game/engine.js').catch((err) => {
   console.error('Failed to load game engine:', err);
   const txt = document.getElementById('loadtxt');

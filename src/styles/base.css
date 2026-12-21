@@ -43,3 +43,40 @@ canvas#view {
 .sh {
   text-shadow: 0 1px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.5);
 }
+
+/* Ctrl+P Cinematic / Hide UI mode */
+html.ui-hidden #hud,
+html.ui-hidden #menu,
+html.ui-hidden #touch,
+html.ui-hidden #specbar,
+html.ui-hidden #inv,
+html.ui-hidden #bigmap,
+html.ui-hidden #pause,
+html.ui-hidden #end,
+html.ui-hidden #padtip {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.18s ease;
+}
+
+#ui-toggle-hint {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(8, 10, 12, 0.78);
+  border: 1px solid rgba(242, 180, 65, 0.55);
+  color: #f2b441;
+  font: 600 12px/1.2 var(--ui);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#ui-toggle-hint.show {
+  opacity: 1;
+}
