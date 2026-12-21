@@ -108,6 +108,39 @@ if (copyBtn) {
   });
 }
 
+// 4.5. Hero Background Video Controls
+const heroVideo = document.getElementById('ad-hero-video');
+const videoBtn = document.getElementById('ad-video-toggle');
+const videoLabel = document.getElementById('ad-video-label');
+
+if (heroVideo) {
+  const syncVideoUI = () => {
+    if (!videoBtn || !videoLabel) return;
+    const paused = heroVideo.paused;
+    videoBtn.setAttribute('aria-pressed', String(paused));
+    videoLabel.textContent = paused ? '▶ Phát tiếp' : '⏸ Tạm dừng';
+  };
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroVideo.pause();
+  } else {
+    heroVideo.play().catch(() => {});
+  }
+  syncVideoUI();
+
+  if (videoBtn) {
+    videoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (heroVideo.paused) {
+        heroVideo.play().then(syncVideoUI).catch(syncVideoUI);
+      } else {
+        heroVideo.pause();
+        syncVideoUI();
+      }
+    });
+  }
+}
+
 // 5. Background Music (with autoplay + user-interaction fallback)
 const bgmBtn = document.getElementById('ad-bgm-toggle');
 const bgmLabel = document.getElementById('ad-bgm-label');
