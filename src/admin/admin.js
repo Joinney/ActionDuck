@@ -51,7 +51,7 @@ const loadWeapons = () => {
 };
 
 let weapons = loadWeapons();
-let selectedId = 'awm';
+let selectedId = 'ak47';
 let activeFilter = 'all';
 let searchQuery = '';
 

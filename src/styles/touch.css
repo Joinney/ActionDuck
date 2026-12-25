@@ -376,6 +376,12 @@ html.touch .slot k {
 
 html.touch .slot n {
   font-size: 12px;
+  gap: 5px;
+}
+
+html.touch .slot .w-ico {
+  width: 46px;
+  height: 18px;
 }
 
 html.touch .slot n small {

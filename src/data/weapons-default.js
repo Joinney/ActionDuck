@@ -1,6 +1,27 @@
 export const WEAPON_STORAGE_KEY = 'ad_weapons_v1';
 
 export const DEFAULT_WEAPONS = {
+  ak47: {
+    id: 'ak47',
+    ak: 'sr',
+    category: 'Súng trường tấn công 7.62mm (AR)',
+    name: 'AK-47 Súng trường',
+    short: 'AK-47',
+    ammo: '7.62mm',
+    dmg: 47,
+    rpm: 600,
+    mag: 30,
+    reload: 2.5,
+    speed: 740,
+    hip: 2.0,
+    ads: 0.16,
+    recoilV: 1.28,
+    recoilH: 0.54,
+    auto: true,
+    pellets: 1,
+    fov: 46,
+    ideal: 50,
+  },
   awm: {
     id: 'awm',
     ak: 'sr',

@@ -1,10 +1,12 @@
 import { playWeaponGunshot, playWeaponReload, playHeadshotSfx, playKillAnnouncer } from './audio/weapon-sfx.js';
+import { getWeaponIconUrl } from './ui/weapon-icons.js';
 
-// Đăng ký bộ tiếng súng, nạp đạn, headshot & multi-kill announcer cho game engine
+// Đăng ký bộ tiếng súng, nạp đạn, headshot, multi-kill & ảnh cắt nền súng 3D cho HUD
 globalThis.__playWeaponSfx = playWeaponGunshot;
 globalThis.__playWeaponReload = playWeaponReload;
 globalThis.__playHeadshotSfx = playHeadshotSfx;
 globalThis.__playKillAnnouncer = playKillAnnouncer;
+globalThis.__getWeaponIcon = getWeaponIconUrl;
 
 // 1. Nhạc nền sảnh chờ 3D (tự động tắt khi vào trận để nghe rõ tiếng súng/bước chân)
 const initLobbyBgm = () => {

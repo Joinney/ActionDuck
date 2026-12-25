@@ -3,6 +3,7 @@ import { playWeaponGunshot } from '../audio/weapon-sfx.js';
 
 const MUZZLE_Y = {
   ar: 0.055,
+  ak47: 0.056,
   scar: 0.058,
   smg: 0.052,
   sr: 0.075,
@@ -45,7 +46,7 @@ function addCylY(list, r, len, x, y, z, seg = 14) {
   list.push(g);
 }
 
-function buildWeaponGroup(id) {
+export function buildWeaponGroup(id) {
   const steel = [];
   const body = [];
   const wood = [];
@@ -84,6 +85,29 @@ function buildWeaponGroup(id) {
     addBox(park, 0.016, 0.03, 0.02, 0, 0.075, -0.47);
     addBox(park, 0.01, 0.03, 0.012, 0.027, 0.045, 0.24);
     muzzleZ = -0.75;
+  } else if (id === 'ak47') {
+    // Classic AK-47: blued steel receiver, walnut wood stock/handguard/grip, curved 7.62 banana mag, gas tube & slant brake
+    addBox(steel, 0.048, 0.072, 0.28, 0, 0.056, -0.06);
+    addBox(steel, 0.044, 0.014, 0.26, 0, 0.096, -0.06);
+    addBox(wood, 0.046, 0.042, 0.2, 0, 0.042, -0.31);
+    addBox(wood, 0.04, 0.026, 0.18, 0, 0.076, -0.31);
+    addCylZ(steel, 0.011, 0.011, 0.34, 0, 0.056, -0.56);
+    addCylZ(park, 0.012, 0.012, 0.22, 0, 0.084, -0.33);
+    addCylZ(park, 0.014, 0.014, 0.045, 0, 0.056, -0.74);
+    addBox(steel, 0.012, 0.052, 0.016, 0, 0.09, -0.69);
+    addBox(steel, 0.016, 0.024, 0.02, 0, 0.095, -0.42);
+    addBox(wood, 0.034, 0.108, 0.044, 0, -0.036, 0.02, -0.28);
+    // Iconic curved banana magazine
+    addBox(park, 0.028, 0.125, 0.058, 0, -0.045, -0.125, 0.22);
+    addBox(park, 0.028, 0.11, 0.056, 0, -0.152, -0.168, 0.46);
+    addBox(park, 0.03, 0.012, 0.058, 0, -0.206, -0.192, 0.46);
+    // Sloped walnut buttstock
+    addBox(wood, 0.04, 0.082, 0.26, 0, 0.018, 0.21, 0.16);
+    addBox(park, 0.042, 0.108, 0.02, 0, 0.002, 0.345);
+    addBox(park, 0.016, 0.028, 0.045, 0, -0.002, -0.03);
+    addBox(park, 0.012, 0.014, 0.055, 0.03, 0.068, -0.04);
+    addCylZ(park, 0.006, 0.006, 0.026, 0.04, 0.068, -0.05);
+    muzzleZ = -0.77;
   } else if (id === 'scar') {
     // FN SCAR-L: monolithic Tan/FDE upper receiver, full top Picatinny rail, UGG-boot folding stock & cheek riser
     addBox(body, 0.056, 0.082, 0.48, 0, 0.058, -0.2);

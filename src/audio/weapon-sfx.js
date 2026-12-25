@@ -7,6 +7,21 @@ const DB_NAME = 'actionduck_sfx_db';
 const STORE_NAME = 'weapon_audio';
 
 const PROFILES = {
+  ak47: {
+    // AK-47 7.62x39mm: heavy metallic Kalashnikov bark + deep chest thump + long outdoor echo
+    punchGain: 1.28,
+    crackFreq: 1850,
+    crackDur: 0.052,
+    blastFreq: 1220,
+    blastEnd: 130,
+    blastDur: 0.19,
+    thumpFreq: 98,
+    thumpDur: 0.115,
+    reverbMix: 0.48,
+    tailDur: 0.65,
+    mech: 'piston',
+    mechDelay: 0.036,
+  },
   scar: {
     // FN SCAR-L 5.56: tight punchy shockwave + deep barrel blast
     punchGain: 1.15,
@@ -145,8 +160,9 @@ const PROFILES = {
 };
 
 const STATIC_TUNING = {
+  ak47: { file: 'ak47.ogg', rate: 0.92, gain: 1.2 },
   scar: { file: 'scar.ogg', rate: 0.94, gain: 1.05 },
-  ar: { file: 'ar.ogg', rate: 1.06, gain: 1.0 },
+  ar: { file: 'ar.ogg', rate: 1.16, gain: 0.98 },
   smg: { file: 'smg.ogg', rate: 1.08, gain: 0.92 },
   lmg: { file: 'lmg.ogg', rate: 0.82, gain: 1.1 },
   dmr: { file: 'dmr.ogg', rate: 1.28, gain: 1.0 },
