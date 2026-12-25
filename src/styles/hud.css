@@ -700,6 +700,9 @@
   top: 50%;
   transform: translate(-50%,-50%);
   width: min(860px,94vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  z-index: 25;
   background: #0e1012db;
   backdrop-filter: blur(8px);
   padding: 18px 20px 16px;
@@ -724,8 +727,110 @@
 
 #invbody {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.1fr;
+  grid-template-columns: 2fr 1.1fr;
   gap: 14px;
+  align-items: start;
+}
+
+#inv .inv-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#inv .inv-guns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+#inv .ig {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#inv .ig > b {
+  font-size: 13px;
+  letter-spacing: .08em;
+  opacity: .9;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+#inv .ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+#inv .ig-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff0d;
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 7px 8px;
+}
+
+#inv .ig-card.on {
+  background: #f2b4411c;
+  border-color: rgba(242,180,65,.3);
+}
+
+#inv .ig-card.lv3 {
+  background: linear-gradient(135deg, rgba(242,180,65,.24), rgba(0,0,0,.35));
+  border-color: rgba(242,180,65,.7);
+}
+
+#inv .ico.ico-g {
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+}
+
+#inv .ig-card.on .ico.ico-g {
+  border-color: rgba(242,180,65,.45);
+  background: rgba(0,0,0,.38);
+}
+
+#inv .ig-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+#inv .ig-txt span {
+  font-size: 10px;
+  opacity: .55;
+  letter-spacing: .04em;
+}
+
+#inv .ig-txt em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e6e9ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#inv .ig-card.on .ig-txt em {
+  color: #fff;
+}
+
+#inv .ig-card.lv3 .ig-txt em {
+  color: var(--amber);
+}
+
+#inv .ig-txt small {
+  font-size: 10px;
+  color: #9ea6ae;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 #inv .iw,#inv .ib {
@@ -742,8 +847,70 @@
   border-bottom: 1px solid rgba(255,255,255,.15);
 }
 
+#inv .ib>b.ib-h {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
 #inv .iw.cur>b {
   color: var(--amber);
+}
+
+#inv .iw-pic {
+  background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,.22));
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+}
+
+#inv .iw.cur .iw-pic {
+  border-color: rgba(242,180,65,.35);
+  background: linear-gradient(135deg, rgba(242,180,65,.12), rgba(0,0,0,.25));
+}
+
+#inv .iw-pic img {
+  max-width: 100%;
+  max-height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.85));
+}
+
+#inv .ico {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.32);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 3px;
+  padding: 2px;
+  font-style: normal;
+}
+
+#inv .ico.ico-pk {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+#inv .ico.empty {
+  color: rgba(255,255,255,.32);
+  background: rgba(0,0,0,.2);
+  border-color: rgba(255,255,255,.06);
+}
+
+#inv .ico svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 #inv .is {
@@ -751,20 +918,31 @@
   align-items: center;
   gap: 8px;
   background: #ffffff0f;
-  padding: 7px 9px;
+  padding: 5px 8px;
   font-size: 12px;
   cursor: default;
 }
 
+#inv .is-txt {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 1px;
+}
+
 #inv .is span {
-  width: 44px;
+  font-size: 10px;
+  letter-spacing: .04em;
   opacity: .55;
 }
 
 #inv .is em {
   font-style: normal;
-  flex: 1;
   opacity: .55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 #inv .is.on em {
@@ -777,6 +955,11 @@
   background: #f2b44124;
 }
 
+#inv .is.on .ico {
+  border-color: rgba(242,180,65,.45);
+  background: rgba(242,180,65,.12);
+}
+
 #inv .is.on:hover {
   background: #f2b44142;
 }
@@ -784,7 +967,7 @@
 #inv .is u {
   text-decoration: none;
   font-size: 11px;
-  opacity: .6;
+  opacity: .65;
 }
 
 #inv .is.na {
@@ -794,14 +977,15 @@
 #inv .ii {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   background: #ffffff0f;
-  padding: 6px 8px;
+  padding: 4px 8px 4px 5px;
   font-size: 12px;
 }
 
 #inv .ii span {
   flex: 1;
+  min-width: 0;
 }
 
 #inv .ii small {
@@ -824,7 +1008,7 @@
   color: #eee;
 }
 
-#inv .ib i {
+#inv .ib > i {
   font-size: 12px;
   opacity: .5;
   font-style: normal;
